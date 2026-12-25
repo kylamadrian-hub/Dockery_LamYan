@@ -5,7 +5,11 @@
 A Lean 4 formalization of the main results of
 
 > An Yan and King-Yeung Lam, *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-> manuscript, version of 21 December 2026.
+> preprint, version submitted to arXiv on 25 December 2026.
+
+The formalization was carried out against the manuscript version of 21 December 2026. Theorems A,
+B and C read the same in both versions; [Numbering](#numbering) translates the section, statement
+and equation numbers cited in the Lean sources.
 
 The paper studies `N ≥ 2` populations `u₁, …, u_N ≥ 0` that share a resource `m(x)` in a bounded
 `C^{2+α}` domain `Ω ⊂ ℝⁿ` and differ only in their diffusion rates `d₁ < d₂ < ⋯ < d_N`:
@@ -29,8 +33,7 @@ datum, `u₁(·, t) → θ` and `uᵢ(·, t) → 0` (`i ≥ 2`) uniformly on `Ω
 ## Dependency graph
 
 Arrows point from a result to the results that use it. Blue: computer-assisted steps, checked by
-the Lean kernel (proof by reflection). Numbers refer to the manuscript version of
-21 December 2026.
+the Lean kernel (proof by reflection). Numbers refer to the arXiv version.
 
 ```mermaid
 flowchart BT
@@ -40,19 +43,19 @@ flowchart BT
   classDef base fill:#eeeeee,stroke:#757575,color:#000
 
   H["Standing facts under (H): steady state (1.2) and min m ≤ θ ≤ max m,<br/>solutions of (1.1), compactness of translates, maximum principles"]:::base
-  L333["Lemma 3.3.3<br/>interval certificate, η = 0.282"]:::comp
-  S33["§3.1–3.3: nested-group functional,<br/>dissipation identity, composition inequality"]:::lem
-  L361["Lemma 3.6.1 (§3.6)<br/>density inequality, every M"]:::lem
-  C362["Corollary 3.6.2<br/>constant reserve"]:::lem
-  L35["Lemmas 3.5.1–3.5.2<br/>density inequality on an interval"]:::lem
-  P341["Proposition 3.4.1<br/>reduction to the density inequality"]:::lem
-  CONV["Convergence: LaSalle invariance,<br/>exclusion of the faster species"]:::lem
-  M41["Lemmas 4.1.1–4.1.2, 4.5.2<br/>tilted moments and decay"]:::lem
-  L461["Lemma 4.6.1<br/>Bernstein bounds"]:::comp
-  L451["Lemma 4.5.1<br/>variance correction"]:::lem
-  L431["Lemma 4.3.1<br/>mixture functional and dissipation"]:::lem
-  L441["Lemma 4.4.1<br/>density inequality, variable reserve"]:::lem
-  L471["Lemma 4.7.1<br/>integrability"]:::lem
+  L333["Lemma 4.3.3<br/>interval certificate, η = 0.282"]:::comp
+  S33["§4.1–4.3: nested-group functional,<br/>dissipation identity, composition inequality"]:::lem
+  L361["Lemma 4.6.1 (§4.6)<br/>density inequality, every M"]:::lem
+  C362["Corollary 4.6.2<br/>constant reserve"]:::lem
+  L35["Lemmas 4.5.1–4.5.2<br/>density inequality on an interval"]:::lem
+  P341["Proposition 4.4.1<br/>reduction to the density inequality"]:::lem
+  CONV["Proposition 3.1.1: LaSalle invariance,<br/>exclusion of the faster species"]:::lem
+  M41["Lemmas 5.1.1, 5.5.2, identities (5.5)–(5.7)<br/>tilted moments and decay"]:::lem
+  L461["Lemma 5.6.1<br/>Bernstein bounds"]:::comp
+  L451["Lemma 5.5.1<br/>variance correction"]:::lem
+  L431["Lemma 5.3.1<br/>mixture functional and dissipation"]:::lem
+  L441["Lemma 5.4.1<br/>density inequality, variable reserve"]:::lem
+  L471["Lemma 5.7.1<br/>integrability"]:::lem
 
   B["Theorem B"]:::thm
   C["Theorem C (n = 1)"]:::thm
@@ -89,20 +92,20 @@ flowchart BT
   and Theorem C (`Dockery.Proof.thmC1d_final`). The well-posedness facts used along the way (the
   scalar steady state, compactness of time translates, the strong maximum principle, positivity
   and bounds of solutions) are proved in Lean here.
-- **The computer step** of the paper (Lemma 3.3.3, the interval computation at `η = 0.282`) is
+- **The computer step** of the paper (Lemma 4.3.3, the interval computation at `η = 0.282`) is
   the frozen proposition `Dockery.InputP9_eta282`, proved in Lean by reflection: a Boolean
   checker with a soundness theorem, evaluated by the Lean kernel (`decide +kernel`)
   (`Dockery.Proof.inputP9_eta282_holds`,
-  `Dockery/Certificates/Interval/Eta282/Certificate.lean`). Theorem C is proved from it and the one-dimensional density estimate (Lemmas 3.5.1–3.5.2); Theorem B from it and
-  the density estimate of Lemma 3.6.1 (Corollary 3.6.2).
-- **The second computer step** (Lemma 4.6.1, the Bernstein bounds for Theorem A(ii)) is proved
+  `Dockery/Certificates/Interval/Eta282/Certificate.lean`). Theorem C is proved from it and the one-dimensional density estimate (Lemmas 4.5.1–4.5.2); Theorem B from it and
+  the density estimate of Lemma 4.6.1 (Corollary 4.6.2).
+- **The second computer step** (Lemma 5.6.1, the Bernstein bounds for Theorem A(ii)) is proved
   in Lean by reflection as well: a verified two-variable Bernstein checker with de Casteljau
   subdivision (`Dockery/Certificates/Bernstein`) run by the kernel on the four polynomials of
-  Appendix D (`Dockery/Certificates/Bernstein/Polys.lean`).
+  Appendix B (`Dockery/Certificates/Bernstein/Polys.lean`).
   `Dockery/Certificates/Bernstein/scripts/verify_bernstein.py` repeats the computation in exact
   rational arithmetic outside Lean.
-- **Theorem A(ii)** follows Section 4 (exponential-mixture functional, `Dockery/Mixture`), with
-  Lemma 3.6.1 (`Dockery/DensityEstimate`) in the form of Lemma 4.4.1.
+- **Theorem A(ii)** follows Section 5 (exponential-mixture functional, `Dockery/Mixture`), with
+  Lemma 4.6.1 (`Dockery/DensityEstimate`) in the form of Lemma 5.4.1.
 - **Sealing.** A proved theorem's frozen file has the body `by exact Dockery.Proof.…_final …`,
   set after an independent audit with a fresh build and a kernel replay. `Seal/Check.lean` also
   checks that each proved theorem has exactly the frozen type (`rfl`).
@@ -112,7 +115,101 @@ flowchart BT
   inequality at `η = 0.141`) are not used by the four theorems and are not proved in Lean; some
   auxiliary library lemmas take them as hypotheses.
 
-Numbers of sections, lemmas and equations refer to the manuscript version of 21 December 2026.
+Numbers in this README refer to the arXiv version. The Lean sources cite the version of
+21 December 2026; see [Numbering](#numbering).
+
+## Numbering
+
+The Lean sources, including the docstrings of the hash-checked frozen files (which are not
+edited), cite the manuscript version of 21 December 2026. The version submitted to arXiv on
+25 December 2026 inserts a section on the biological interpretation as Section 2, so Sections 2–5
+became Sections 3–6, and it merges Appendices A and C (the differentiation of the two functionals)
+into Sections 4.2 and 5.3. The tables translate the numbers cited in the Lean sources. Citations
+of other works (Ladyzhenskaya–Ural'tseva, Lieberman, Gilbarg–Trudinger) are unaffected.
+
+| Sections, 21 December 2026 | arXiv version |
+|---|---|
+| §1, §1.1, §1.2 | §1, §1.1, §1.2 |
+| §2, §2.1, §2.2 | §3, §3.1, §§3.2–3.4 |
+| §3.1, including §3.1.1–3.1.4 | §4.1 |
+| §3.2 | §4.2 |
+| §3.3.1–3.3.3 | §4.3.1–4.3.3 |
+| §3.3.4 | end of §4.3.3 |
+| §3.3.5 | §4.3.4 |
+| §3.4–3.7 | §4.4–4.7 |
+| §4.1–4.8 | §5.1–5.8 |
+| §5 | §6 |
+| Appendix A (differentiation of the nested-group functional) | §4.2, Steps 2–7 |
+| Appendix B, B.1–B.4 | Appendix A, A.1–A.4 |
+| Appendix C, §C.1–C.6 (differentiation of the exponential-mixture functional) | §5.3 |
+| Appendix D, Table D.1 | Appendix B, Table B.1 |
+| Appendix E (glossary) | Appendix C |
+
+| Statements, 21 December 2026 | arXiv version |
+|---|---|
+| Remark 1.1 | Remark 1.1.1 |
+| Proposition 2.1 | Proposition 3.1.1 |
+| Lemmas 3.3.1, 3.3.2, 3.3.3 | Lemmas 4.3.1, 4.3.2, 4.3.3 |
+| Proposition 3.4.1 | Proposition 4.4.1 |
+| Lemmas 3.5.1, 3.5.2; Remarks 3.5.3–3.5.5 | Lemmas 4.5.1, 4.5.2; Remarks 4.5.3–4.5.5 |
+| Lemma 3.6.1, Corollary 3.6.2 | Lemma 4.6.1, Corollary 4.6.2 |
+| Theorem 3.7.1, Remark 3.7.2 | Theorem 4.7.1, Remark 4.7.2 |
+| Lemma 4.1.1 (moments) | the identities (5.5)–(5.7) |
+| Lemma 4.1.2 | Lemma 5.1.1 |
+| Remark 4.2.2 | the outline in §5.2 |
+| Lemmas 4.3.1, 4.4.1, 4.5.1, 4.5.2 | Lemmas 5.3.1, 5.4.1, 5.5.1, 5.5.2 |
+| Lemmas 4.6.1, 4.7.1 | Lemmas 5.6.1, 5.7.1 |
+| Theorem 4.8.1, Remark 4.8.2 | Theorem 5.8.1, Remark 5.8.2 |
+
+Claims 1–4 in the proof of Lemma 3.3.2 are Claims 1–4 in the proof of Lemma 4.3.2, and Steps 1–3
+in the proof of Lemma 4.4.1 are Steps 1–3 in the proof of Lemma 5.4.1. Steps 1–4 in the proof of
+Lemma 4.5.1 are the paragraphs of §5.5: the moment estimate, the quadratic lower bound, the
+reduction to two variance endpoints, and the choice of the correction.
+
+<details>
+<summary>Equations, 21 December 2026 → arXiv version</summary>
+
+| 21 December 2026 | arXiv version |
+|---|---|
+| (1.1)–(1.3) | (1.1)–(1.3) |
+| (2.1), (2.2) | (3.1), (3.2) |
+| (3.1.1), (3.1.2), (3.1.3) | (4.1), (4.2), (4.3) |
+| (3.1.4), (3.1.10) | (4.4) |
+| (3.1.4a), (3.1.5) | §4.2, Step 5 (the bracket that vanishes) |
+| (3.1.6) | (4.7) |
+| (3.1.11) | (4.5) |
+| (3.2.1) | (4.10) |
+| (3.2.3), (3.2.7) | (4.13), (4.12) |
+| (3.3.1), (3.3.2) | (4.21), (4.22) |
+| (3.3.3), (3.3.4) | (4.24), (4.23) |
+| (3.3.5)–(3.3.9) | (4.25)–(4.29) |
+| (3.3.10) | (4.30)–(4.31) |
+| (3.3.12), (3.3.13) | (4.33), (4.34) |
+| (3.4.1), (3.4.2) | (4.35), (4.36) |
+| (3.6.1)–(3.6.5) | (4.40)–(4.44) |
+| (4.0) | (5.1) |
+| (4.1.1), (4.1.2) | (5.3) |
+| (4.1.3) | (5.4)–(5.6) |
+| (4.1.7), (4.1.8) | (5.7), (5.8) |
+| (4.2.1), (4.2.2) | (5.12)–(5.13), (5.9) |
+| (4.3.1) | (5.24); χ and κ as in Lemma 5.6.1 |
+| (4.3.2) | (5.26); Z₂ as in (5.42) |
+| (4.3.3), (4.3.4), (4.3.5) | (5.30), (5.31), (5.32) |
+| (4.4.1)–(4.4.4) | (5.34)–(5.37) |
+| (4.5.1), (4.5.2) | (5.38), (5.39) |
+| (4.5.3) | §5.5, the moment estimate; A_max as in Lemma 5.6.1 |
+| (4.5.5), (4.5.6) | the bracket in (5.42) with (5.44); (5.42) |
+| (4.5.7) | the definition of F̃ before (5.45) |
+| (4.5.8), (4.5.9) | (5.47) |
+| (4.5.10) | (5.48) |
+| (4.6.1) | (5.49) |
+| (4.7.1), (4.7.2) | (5.50), (5.51) |
+| (A.1)–(A.9) | §4.2, Steps 2–7 |
+| (B.1) | (A.1) |
+| (C.1)–(C.13) | §5.3; (C.3) is (5.16) |
+| (D.1), (D.2) | (B.1), (B.2) |
+
+</details>
 
 ## Trust surface
 
@@ -121,8 +218,8 @@ What a reader has to check is the statements, not the proofs:
 - `frozen/Dockery/Frozen/Defs/` (10 definitions), `frozen/Dockery/Frozen/Inputs/` (8
   propositions, each either proved here or unused by the theorems) and
   `frozen/Dockery/Frozen/Theorems/` (4 theorems), one declaration per file, approved by
-  K.-Y. Lam after an independent statement audit. Docstrings quote the manuscript where it states
-  the object; objects auxiliary to the formal proof are described without citation.
+  K.-Y. Lam after an independent statement audit. Docstrings quote the manuscript (version of 21 December 2026) where it
+  states the object; objects auxiliary to the formal proof are described without citation.
   `frozen/frozen-manifest.json` records the SHA-256 of every file;
   `python3 scripts/check_frozen.py` checks them.
 - The vendored definitions they use (`vendor/`, see the READMEs there): `IsC2AlphaDomain`
@@ -180,14 +277,14 @@ frozen theorems and the four proved theorems they are sealed with.
     bounds, positivity, regularity (`Solutions/`), compactness of time translates
     (`Compactness/`), maximum principles (`MaxPrinciple/`), Neumann bridges and the divergence
     theorem (`Neumann/`), dimension one and the annulus lift (`OneDimension/`);
-  - `NestedGroups/` — Section 3: weights, composition estimate, dissipation identity, entropy,
+  - `NestedGroups/` — Section 4: weights, composition estimate, dissipation identity, entropy,
     reduction and assembly of Theorem B;
-  - `DensityEstimate/` — the density estimates (Lemma 3.6.1 with its Hamilton–Jacobi function, truncation weight);
-  - `Mixture/` — Section 4: tilted moments, the `s`-integral entropy, variance correction,
-    dissipation, Lemma 4.4.1;
+  - `DensityEstimate/` — the density estimates (Lemma 4.6.1 with its Hamilton–Jacobi function, truncation weight);
+  - `Mixture/` — Section 5: tilted moments, the `s`-integral entropy, variance correction,
+    dissipation, Lemma 5.4.1;
   - `Convergence/` — LaSalle, limit and exclusion arguments;
-  - `Certificates/` — the kernel-checked computer steps: `Interval/` (Lemma 3.3.3) and
-    `Bernstein/` (Lemma 4.6.1);
+  - `Certificates/` — the kernel-checked computer steps: `Interval/` (Lemma 4.3.3) and
+    `Bernstein/` (Lemma 5.6.1);
   - the end points `Final/Providers.lean` (Theorem A(i)), `ThmC/Theorem.lean` (Theorem C),
     `Work/MIX/ThmAii.lean` (Theorem A(ii)) and `Work/THMB/Final.lean` (Theorem B), imported by
     the sealed frozen theorems and kept at their paths.
