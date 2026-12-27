@@ -11,6 +11,17 @@ The formalization was carried out against the manuscript version of 21 December 
 B and C read the same in both versions; [Numbering](#numbering) translates the section, statement
 and equation numbers cited in the Lean sources.
 
+**Read the paper:** [arXiv:2612.35788](https://arxiv.org/abs/2612.35788) ·
+[HTML version with interactive figures](https://www.asc.ohio-state.edu/lam.184/paper/dockery-slow-dispersal.html) ·
+[video: *Dockery's Conjecture: A Computer-assisted Proof*](https://youtu.be/820r6lLVt2Q)
+
+[![The exponentially tilted law of Section 5: as the tilt σ grows, the weight moves to the slowest species and the tilted mean M(σ) decreases with slope −V(σ). Click for the interactive figure.](docs/tilt-M-V.gif)](https://www.asc.ohio-state.edu/lam.184/paper/dockery-slow-dispersal-interactive/tilt-M-V.html)
+
+*Section 5, exponential tilting: as the tilt σ grows, the tilted law ν_σ moves its weight to the
+slowest species, and the tilted mean M(σ) decreases with slope −V(σ), the tilted variance
+(illustrative values at one point, not a solution of the system). Click the animation for the
+[interactive figure](https://www.asc.ohio-state.edu/lam.184/paper/dockery-slow-dispersal-interactive/tilt-M-V.html).*
+
 The paper studies `N ≥ 2` populations `u₁, …, u_N ≥ 0` that share a resource `m(x)` in a bounded
 `C^{2+α}` domain `Ω ⊂ ℝⁿ` and differ only in their diffusion rates `d₁ < d₂ < ⋯ < d_N`:
 
@@ -290,6 +301,7 @@ frozen theorems and the four proved theorems they are sealed with.
     the sealed frozen theorems and kept at their paths.
 - `Seal/`, `Audit/` — seal check and axiom audit (non-default libraries).
 - `Palomar/DockeryLamYan/` — the Palomar entry (non-default library `Palomar`; see above).
+- `docs/` — the animation shown at the top of this README.
 - `vendor/ReactionDiffusionLib/`, `vendor/PaperLib/` — unchanged copies of the modules used from
   [ReactionDiffusionLib](https://github.com/kylamadrian-hub/ReactionDiffusionLib) and from PaperLib
   ([google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)).
