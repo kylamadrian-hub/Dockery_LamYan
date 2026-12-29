@@ -12,7 +12,7 @@ weak.linter.mathlibStandardSet = true
 maxSynthPendingDepth = 3
 
 # Mathlib v4.36.0 and Tau Ceti at the revision pinned by PaperLib
-# 73c76b4ba5589d4214cc55baeacc7d3984d29c86 (see vendor/PaperLib/README.md).
+# 73c76b4ba5589d4214cc55baeacc7d3984d29c86 (the revisions ReactionDiffusionLib also pins).
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
@@ -22,6 +22,12 @@ rev = "v4.36.0"
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
 rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+
+# ReactionDiffusionLib (and the PaperLib modules it vendors), pinned to a public commit.
+[[require]]
+name = "ReactionDiffusionLib"
+git = "https://github.com/kylamadrian-hub/ReactionDiffusionLib.git"
+rev = "933f36bcd2bf6ae4b60a979360bed74cb44037b9"
 
 # The 18 frozen definitions and cited-input propositions (one declaration per file).
 [[lean_lib]]
@@ -64,19 +70,3 @@ globs = ["Audit.+"]
 name = "Palomar"
 globs = ["Palomar.+"]
 leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
-
-# Vendored ReactionDiffusionLib modules (the import closure used here; see
-# vendor/ReactionDiffusionLib/README.md).
-[[lean_lib]]
-name = "ReactionDiffusionLib"
-srcDir = "vendor/ReactionDiffusionLib"
-globs = ["ReactionDiffusionLib.+"]
-leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
-
-# Vendored PaperLib modules (copied unchanged; Apache-2.0, see vendor/PaperLib/LICENSE), built
-# with the Lean options of PaperLib's own lakefile at 73c76b4ba5589d4214cc55baeacc7d3984d29c86.
-[[lean_lib]]
-name = "PaperLib"
-srcDir = "vendor/PaperLib"
-globs = ["PaperLib.+"]
-leanOptions = { pp.unicode.fun = true, autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, warn.sorry = true, warningAsError = true, weak.linter.flexible = true, weak.linter.mathlibStandardSet = true, weak.linter.sorryStatement = true, weak.linter.structurePropField = true, weak.linter.style.header = false, weak.linter.style.longFile = 1500, weak.linter.style.longFileDefValue = 1500 }

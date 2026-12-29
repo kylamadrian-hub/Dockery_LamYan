@@ -233,8 +233,8 @@ What a reader has to check is the statements, not the proofs:
   states the object; objects auxiliary to the formal proof are described without citation.
   `frozen/frozen-manifest.json` records the SHA-256 of every file;
   `python3 scripts/check_frozen.py` checks them.
-- The vendored definitions they use (`vendor/`, see the READMEs there): `IsC2AlphaDomain`
-  (PaperLib) and `IsObliqueClassicalSolution` (ReactionDiffusionLib).
+- The definitions they use from the dependency ReactionDiffusionLib (pinned in `lakefile.toml`):
+  `IsC2AlphaDomain` (from the PaperLib modules it includes) and `IsObliqueClassicalSolution`.
 
 Everything under `Dockery/` (namespaces `Dockery.Proof`, `Dockery.Internal.*`) is proof code
 checked by Lean. Its namespaces are working names of the development; its module paths are
@@ -271,7 +271,7 @@ Lean `v4.36.0` (see `lean-toolchain`), Mathlib `v4.36.0` (`fc4f59e5`), Tau Ceti 
 
 ```sh
 lake exe cache get          # Mathlib build cache
-lake build                  # libraries DockeryFrozen and Dockery (+ vendored modules)
+lake build                  # libraries DockeryFrozen and Dockery (+ ReactionDiffusionLib)
 lake build Seal Audit       # type check against the frozen statements; axiom audit
 python3 scripts/check_frozen.py
 ```
@@ -302,21 +302,21 @@ frozen theorems and the four proved theorems they are sealed with.
 - `Seal/`, `Audit/` — seal check and axiom audit (non-default libraries).
 - `Palomar/DockeryLamYan/` — the Palomar entry (non-default library `Palomar`; see above).
 - `docs/` — the animation shown at the top of this README.
-- `vendor/ReactionDiffusionLib/`, `vendor/PaperLib/` — unchanged copies of the modules used from
-  [ReactionDiffusionLib](https://github.com/kylamadrian-hub/ReactionDiffusionLib) and from PaperLib
+- Dependency: [ReactionDiffusionLib](https://github.com/kylamadrian-hub/ReactionDiffusionLib),
+  pinned to a public commit in `lakefile.toml`; it includes unchanged PaperLib modules
   ([google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)).
 
 ## How this was made
 
 The mathematics (statements and proofs) is K.-Y. Lam's and A. Yan's, from the manuscript cited
-above; results of the vendored libraries come from the sources cited there. The formalization in
+above; results of ReactionDiffusionLib come from the sources cited there. The formalization in
 Lean was carried out with the assistance of Claude (Anthropic) under the supervision of
 King-Yeung (Adrian) Lam, who approved every frozen statement; Lean checks the proofs. Where the
 Lean proofs take a different route from the manuscript, this concerns the formal argument only.
 
 ## Licence
 
-The Lean code is released under the Apache License 2.0 (`LICENSE`). The vendored PaperLib
-modules are Apache-2.0 (`vendor/PaperLib/LICENSE`). The manuscript itself is not part of this
+The Lean code is released under the Apache License 2.0 (`LICENSE`). ReactionDiffusionLib and the
+PaperLib modules it includes are Apache-2.0. The manuscript itself is not part of this
 repository and is not covered by this licence; docstrings quote short passages of it for the
 statement audit.
