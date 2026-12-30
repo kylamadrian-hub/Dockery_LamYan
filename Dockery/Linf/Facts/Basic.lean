@@ -28,7 +28,7 @@ the weak maximum principle) to the strong solutions of `Dockery.Linf.IsStrongSol
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §1, §2.1.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §1, §3.1.
 -/
 
 public section

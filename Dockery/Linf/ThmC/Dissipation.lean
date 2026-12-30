@@ -5,7 +5,7 @@ Authors: Adrian Lam
 -/
 module
 
-public import Dockery.Linf.ThmC.Gaps
+public import Dockery.Linf.ThmC.Steps
 public import Dockery.Linf.Hyp.SlopeBound1D
 public import Dockery.Linf.Facts.Bound
 public import Dockery.Linf.Facts.Positivity
@@ -21,14 +21,14 @@ public import Dockery.NestedGroups.Entropy.ParametricIntegral
 
 At every time `t > 0` a strong solution is `C¹` in space up to the boundary, so the pointwise
 dissipation inequality (reserve `η = 0.282`, `Dockery.Internal.Port3.pointwise_dissipationp`) and
-the one-dimensional density estimate (Lemma 3.5.2, here from the slope bound
+the one-dimensional density estimate (Lemma 4.5.2, here from the slope bound
 `Dockery.Internal.Linf.slope_bound_linf` for bounded measurable `m ≥ 0`) hold at every time. Only
 the identity between `−ℰ'` and the integral of the dissipation integrand is a.e. in time
 (`Dockery.Internal.Linf.LinfEnergyIdentity`).
 
 ## Main statements
 
-* `densityEstimate_integrated_linf`: Lemma 3.5.2 integrated over `Ω` (`c₁ = 1/2`).
+* `densityEstimate_integrated_linf`: Lemma 4.5.2 integrated over `Ω` (`c₁ = 1/2`).
 * `integrableOn_dissipIntegrand`: the dissipation integrand is integrable at a fixed time.
 * `dissipation_key_linf`: `κ (∫_Ω (S − θ)² + ∑_{i ≠ 1} ∫_Ω uᵢ |Dθ|²) ≤ ∫_Ω dissipIntegrand` for
   every `t ≥ 1`, for the normalized profile `20/33 ≤ θ ≤ e^{0.56}·20/33`.
@@ -37,8 +37,8 @@ the identity between `−ℰ'` and the integral of the dissipation integrand is 
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §3.2 (Proposition 3.4.1),
-  §3.5 (Lemmas 3.5.1, 3.5.2, proof of Theorem C).
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.2, §4.4 (Proposition 4.4.1),
+  §4.5 (Lemmas 4.5.1, 4.5.2, proof of Theorem C).
 -/
 
 public section
@@ -84,7 +84,7 @@ theorem IsSteadyLinf.bcOn_fderiv {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n)
   refine ⟨((BCOn.of_compact hcpt hc).mono subset_closure).congr fun x hx ↦ (hF x hx).fderiv,
     fun x hx ↦ (hF x hx).fderiv.symm ▸ hF x hx⟩
 
-/-- **Lemma 3.5.2 for bounded measurable `m`, integrated over `Ω`** (`Ω = (a, b)`, `m ≥ 0` a.e.,
+/-- **Lemma 4.5.2 for bounded measurable `m`, integrated over `Ω`** (`Ω = (a, b)`, `m ≥ 0` a.e.,
 normalized `θ`, reserve `η ≥ 0.282`, `c₁ = 1/2`), for every `S > 0` continuous on `Ω̄` with
 bounded continuous derivative in `Ω`. As `Dockery.Internal.ThmC.densityEstimate_integrated_one`. -/
 theorem densityEstimate_integrated_linf {Ω : Set E₁} {a b : ℝ} (hab : a < b)
@@ -223,7 +223,7 @@ open Dockery.Internal.Port3 Dockery.Internal.ALG1 Dockery.Internal.ALG2 Dockery.
   Dockery.Internal.N1
 
 /-- **The dissipation inequality of Theorem C for strong solutions** (as in the proof of
-Proposition 3.4.1, with Lemma 3.5.2 as density estimate and the reserve `η = 0.282`;
+Proposition 4.4.1, with Lemma 4.5.2 as density estimate and the reserve `η = 0.282`;
 `Ω = (a, b)`, `m ≥ 0` a.e., normalized `θ`). There is `κ > 0` such that for every `t ≥ 1`,
 `κ (∫_Ω (S − θ)² + ∑_{i ≠ 1} ∫_Ω uᵢ |Dθ|²) ≤ ∫_Ω dissipIntegrand`, the integrand being
 integrable. As `Dockery.Internal.ThmC.dissipation_key_C`, whose right-hand side `−ℰ'(t)` is
@@ -339,7 +339,7 @@ theorem dissipation_key_linf (h41 : lemma41p 0.282) {Ω : Set E₁} {a b : ℝ} 
     integrableOn_dissipIntegrand hΩo hΩb d₀ d hθc hθpos hθd bDθ hvc hvpos hvd bDv hwc
       (fun j x _ ↦ weightW_pos _ _ _ _ _) hwd hDw hfc hfd hDf
   refine ⟨hYi, ?_⟩
-  -- Lemma 3.5.2 for `S = ∑ uⱼ(t)`
+  -- Lemma 4.5.2 for `S = ∑ uⱼ(t)`
   set S : E₁ → ℝ := fun y ↦ ∑ k, v k y with hSdef
   have hSc : ContinuousOn S (closure Ω) := continuousOn_finsetSum _ fun k _ ↦ hvc k
   have hSpos : ∀ x ∈ closure Ω, 0 < S x := fun x hx ↦

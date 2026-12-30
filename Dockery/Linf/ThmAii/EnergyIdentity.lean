@@ -5,7 +5,7 @@ Authors: Adrian Lam
 -/
 module
 
-public import Dockery.Linf.ThmAii.Gaps
+public import Dockery.Linf.ThmAii.Steps
 import Dockery.Linf.ThmAii.MixSlice
 import Dockery.Linf.ThmAii.MixPrimitive
 import Dockery.Linf.Slice.EnergyIdentity
@@ -17,8 +17,8 @@ import Dockery.Linf.Facts.Positivity
 # The entropy identity of the mixture functional for strong solutions, a.e. in time
 
 This file proves `Dockery.Internal.Linf.LinfMixtureEnergyIdentity` (the statement isolated in
-`Dockery/Linf/ThmAii/Gaps.lean`): on every window `[a, b] ⊆ (0, ∞)` the mixture functional
-`ℋ = ℋ_μ + ℋ_Ψ` of (4.2.2) along a strong solution is the primitive of
+`Dockery/Linf/ThmAii/Steps.lean`): on every window `[a, b] ⊆ (0, ∞)` the mixture functional
+`ℋ = ℋ_μ + ℋ_Ψ` of (5.9) along a strong solution is the primitive of
 `ℋ'(t) = ∫_Ω ∑ᵢ gᵢ(θ, u(t)) ∂ₜuᵢ(t)`, and `−ℋ'(t) = ∫_Ω mixIntegrand` for a.e. `t ∈ (a, b)`.
 
 The primitive comes from the chain rule `Dockery.Internal.Linf.integral_comp_eq_add_integral`
@@ -36,8 +36,8 @@ identity `Dockery.Internal.Linf.neg_integral_gTil_mul_eq_linf` then applies.
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.2, (4.2.2); §4.3,
-  Lemma 4.3.1.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §5.2, (5.9); §5.3,
+  Lemma 5.3.1.
 -/
 
 public section

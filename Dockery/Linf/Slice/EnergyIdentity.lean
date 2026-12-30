@@ -5,7 +5,7 @@ Authors: Adrian Lam
 -/
 module
 
-public import Dockery.Linf.ThmC.Gaps
+public import Dockery.Linf.ThmC.Steps
 import Dockery.Linf.Slice.Identity
 import Dockery.Linf.Slice.Strong
 import Dockery.Linf.Energy.Solution
@@ -15,7 +15,7 @@ import Dockery.Linf.Facts.Positivity
 # The entropy identity for strong solutions, a.e. in time
 
 This file proves `Dockery.Internal.Linf.LinfEnergyIdentity` (the statement isolated in
-`Dockery/Linf/ThmC/Gaps.lean`): on every window `[a, b] ⊆ (0, ∞)` the entropy
+`Dockery/Linf/ThmC/Steps.lean`): on every window `[a, b] ⊆ (0, ∞)` the entropy
 `ℰ(t) = ∫_Ω (S − ∑ᵢ fᵢ log Uᵢ)` of a strong solution is the primitive of
 `ℰ'(t) = ∫_Ω entropyRate(u(t), ∂ₜu(t))`, and `−ℰ'(t) = ∫_Ω dissipIntegrand` for a.e. `t ∈ (a, b)`.
 
@@ -33,7 +33,7 @@ and the equation holds a.e. in `Ω` (Fubini); the fixed-time identity
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §3.2, (3.2.1).
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.2, (4.10).
 -/
 
 public section

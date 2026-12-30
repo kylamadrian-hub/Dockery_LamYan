@@ -9,13 +9,13 @@ public import Dockery.Linf.ThmB.Density
 public import Dockery.Mixture.Lemma441
 
 /-!
-# Lemma 4.4.1 for bounded measurable `m`: the density inequality of Theorem A(ii)
+# Lemma 5.4.1 for bounded measurable `m`: the density inequality of Theorem A(ii)
 
-Port of `Dockery.Internal.MIX.densityEstimate_mix` (Lemma 4.4.1 in integrated form) to a
+Port of `Dockery.Internal.MIX.densityEstimate_mix` (Lemma 5.4.1 in integrated form) to a
 positive strong steady state `θ` (`IsSteadyLinf`) with bounded measurable `m`: the hypothesis
-`m/θ ≤ 1/β` holds a.e., and Lemma 3.6.1 is `Dockery.Internal.Linf.lemma361_integrated_linf`
+`m/θ ≤ 1/β` holds a.e., and Lemma 4.6.1 is `Dockery.Internal.Linf.lemma361_integrated_linf`
 (Green's formula with `C¹` tests, `GreenC1`). Under `β = θ/m♯ ∈ [1/2, 1]` on `Ω̄` and for any
-`n(x) ∈ [0, q]` continuous on `Ω`, `c = c(β, n)` of (4.3.4):
+`n(x) ∈ [0, q]` continuous on `Ω`, `c = c(β, n)` of (5.31):
 
 `(3/16000) ∫ (θ²R² + dθ|W|²) ≤ ∫ (θ²R² + dθc|W|² − dR ∇θ·W)`,
 
@@ -29,7 +29,7 @@ positive strong steady state `θ` (`IsSteadyLinf`) with bounded measurable `m`: 
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), Lemma 4.4.1, Lemma 3.6.1.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), Lemma 5.4.1, Lemma 4.6.1.
 -/
 
 public section
@@ -40,7 +40,7 @@ open Set MeasureTheory TauCeti.PDE InnerProductSpace Dockery.Internal.ALG1
   Dockery.Internal.ALG6 Dockery.Internal.MIX Dockery.Internal.KEY
 open scoped NNReal RealInnerProductSpace Gradient
 
-/-- **Lemma 4.4.1 for bounded measurable `m`** (integrated form, `c₁ = 3/16000`). For a
+/-- **Lemma 5.4.1 for bounded measurable `m`** (integrated form, `c₁ = 3/16000`). For a
 positive strong steady state `θ` with `β = θ/m♯ ∈ [1/2, 1]` on `Ω̄` and `m/θ ≤ 1/β` a.e., any
 `n(x) ∈ [0, q]` continuous on `Ω` and `c = c(β, n)`: for every positive `S ∈ C¹(Ω) ∩ C(Ω̄)` with
 bounded gradient, the `ℬ_c` integrand and `θ²R² + dθ|W|²` are integrable and

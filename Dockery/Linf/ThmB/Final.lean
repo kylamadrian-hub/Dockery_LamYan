@@ -20,7 +20,7 @@ types of the frozen `Dockery.Linf.thmB_linf` and `Dockery.Linf.thmA_i_linf`. The
 `Dockery.Internal.Linf.thmB_linf_rel` and `Dockery.Internal.Linf.thmA_i_linf_rel` to
 `Dockery.Internal.Linf.linfCompactness_holds` (fact 3), `Dockery.Internal.Linf.linfEnergyIdentity`
 (the entropy identity a.e. in time), `Dockery.Internal.Linf.harnack_linf`, and the certified
-Lemma 3.3.3 with reserve `η = 0.282` (`Dockery.Proof.inputP9_eta282_holds`).
+Lemma 4.3.3 with reserve `η = 0.282` (`Dockery.Proof.inputP9_eta282_holds`).
 -/
 
 public section

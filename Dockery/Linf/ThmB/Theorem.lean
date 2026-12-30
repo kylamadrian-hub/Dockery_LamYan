@@ -13,16 +13,16 @@ public import Dockery.NestedGroups.Assembly.TheoremAi
 # Theorems B and A(i) for strong solutions, relative to the analytic statements of Theorem C
 
 `thmB_linf_rel` has exactly the binders of the frozen `Dockery.Linf.thmB_linf`, plus the three
-propositions of `Dockery.Linf.ThmC.Gaps` (fact 3 `LinfCompactness`, the entropy identity a.e. in
+propositions of `Dockery.Linf.ThmC.Steps` (fact 3 `LinfCompactness`, the entropy identity a.e. in
 time `LinfEnergyIdentity`, the Harnack inequality `LinfHarnack`, proved as
-`Dockery.Internal.Linf.harnack_linf`) and the computer step of Lemma 3.3.3 with reserve
+`Dockery.Internal.Linf.harnack_linf`) and the computer step of Lemma 4.3.3 with reserve
 `η = 0.282` (`lemma41p 0.282`, certified by `Dockery.Proof.inputP9_eta282_holds`).
 `thmA_i_linf_rel` has exactly the binders of the frozen `Dockery.Linf.thmA_i_linf`, plus the same
 propositions. No proposition specific to Theorem B is needed: the density estimate
-(Corollary 3.6.2) is proved for bounded measurable `m` (`cor362_integrated_linf`).
+(Corollary 4.6.2) is proved for bounded measurable `m` (`cor362_integrated_linf`).
 
-Proof of the paper ("Proof of Theorem B"): "Under (1.3), Corollary 3.6.2 with `η = 0.282` gives
-the hypothesis of Proposition 3.4.1, so (S) holds." In Lean, as `Dockery.Proof.thmB_final` and
+Proof of the paper ("Proof of Theorem B"): "Under (1.3), Corollary 4.6.2 with `η = 0.282` gives
+the hypothesis of Proposition 4.4.1, so (S) holds." In Lean, as `Dockery.Proof.thmB_final` and
 `Dockery.Internal.Linf.thmC1d_linf_rel`: rescaling to `min θ = 20/33` (`thmB_linf_rel`), then
 `thmB_normalized_linf`: the dissipation inequality at every time `t ≥ 1`
 (`dissipation_key_B_linf`), the entropy identity a.e. in time, integrability in time of
@@ -38,7 +38,7 @@ Theorem A(i) ("Proof of Theorem A(i)"): if `a ≤ m ≤ b` a.e. with `0 < a`, `4
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
   manuscript, revision of 29 December 2026 (bounded measurable `m`), §1.1 Theorems A(i) and B,
-  §3.4 (Proposition 3.4.1), §3.6 (Corollary 3.6.2).
+  §4.4 (Proposition 4.4.1), §4.6 (Corollary 4.6.2).
 -/
 
 public section
@@ -53,7 +53,7 @@ variable {n : ℕ}
 local notation "𝔼" => EuclideanSpace ℝ (Fin n)
 
 /-- **Theorem B for strong solutions, normalized profile** (`20/33 ≤ θ ≤ e^{0.56}·20/33` on
-`Ω̄`), relative to fact 3, the entropy identity, the Harnack inequality and Lemma 3.3.3. -/
+`Ω̄`), relative to fact 3, the entropy identity, the Harnack inequality and Lemma 4.3.3. -/
 theorem thmB_normalized_linf (hcomp : LinfCompactness) (henergy : LinfEnergyIdentity)
     (hharnack : LinfHarnack) (h41 : lemma41p 0.282) (hn : 0 < n) {Ω : Set 𝔼}
     (hΩs : IsSmoothConnectedDomain Ω) {m : 𝔼 → ℝ}
@@ -216,7 +216,7 @@ theorem thmB_normalized_linf (hcomp : LinfCompactness) (henergy : LinfEnergyIden
 
 /-- **Theorem B for strong solutions** (joint paper, §1.1, condition (1.3)), relative to fact 3
 (`LinfCompactness`), the entropy identity a.e. in time (`LinfEnergyIdentity`), a Harnack
-inequality uniform in time (`LinfHarnack`) and Lemma 3.3.3 with reserve `η = 0.282`: exactly the
+inequality uniform in time (`LinfHarnack`) and Lemma 4.3.3 with reserve `η = 0.282`: exactly the
 binders of the frozen `Dockery.Linf.thmB_linf`. Rescaling by `κ = (33/20) min θ`
 (`isStrongSolution_rescale`, `IsSteadyLinf.rescale`, `ae_le_mul_rescale`) reduces to
 `thmB_normalized_linf`. -/

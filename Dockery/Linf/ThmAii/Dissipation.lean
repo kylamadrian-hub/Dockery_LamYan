@@ -5,7 +5,7 @@ Authors: Adrian Lam
 -/
 module
 
-public import Dockery.Linf.ThmAii.Gaps
+public import Dockery.Linf.ThmAii.Steps
 public import Dockery.Linf.ThmAii.Density
 public import Dockery.Linf.ThmAii.Pointwise
 public import Dockery.Mixture.Dissipation.DissipationQ
@@ -13,17 +13,17 @@ public import Dockery.Mixture.Dissipation.DissipationQ
 /-!
 # The dissipation of the mixture functional at a fixed time, for bounded measurable `m`
 
-Port of the lower bound (4.7.2) (`Dockery.Internal.MIX.dissipation_lower_boundQ`: Lemma 4.3.1
-with Lemmas 4.4.1 and 4.5.1) to a positive strong steady state `θ` with bounded measurable `m`,
+Port of the lower bound (5.51) (`Dockery.Internal.MIX.dissipation_lower_boundQ`: Lemma 5.3.1
+with Lemmas 5.4.1 and 5.5.1) to a positive strong steady state `θ` with bounded measurable `m`,
 starting from the integrand after the integrations by parts (`mixIntegrand`, so that only first
 derivatives of the densities `w` are used): the density step is
-`Dockery.Internal.Linf.densityEstimate_mix_linf`, the pointwise algebra (Appendix C) and the
-`σ`-integral (Lemma 4.5.1) are reused unchanged.
+`Dockery.Internal.Linf.densityEstimate_mix_linf`, the pointwise algebra (§5.3) and the
+`σ`-integral (Lemma 5.5.1) are reused unchanged.
 
 The convergence argument for strong solutions (`exclusionLimit_of_dissipation_sq_linf`) needs a
 gradient-free dissipated quantity, since the limits of time translates are only continuous. The
 dissipation controls `M(0)² |∇θ|²` pointwise (`tiltMean_smul_sq_le_qLow`): with
-`B = δ_g M(0) + M(0)h`, `h = ∇θ/θ`, the bound (4.7.2) controls `|B + (L/f)W|²`, `|W|²` (from the
+`B = δ_g M(0) + M(0)h`, `h = ∇θ/θ`, the bound (5.51) controls `|B + (L/f)W|²`, `|W|²` (from the
 density step) and `∫₀^∞ |δ_g M(s)|² ds`, and the last one controls `|δ_g M(0)|²`
 (`varVec_zero_sq_le_integral`). Since `M(0) ≥ κ uᵢ/S` for `i ≠ 1`, the result
 (`dissipation_mix_fixed_linf`) is
@@ -38,8 +38,8 @@ density step) and `∫₀^∞ |δ_g M(s)|² ds`, and the last one controls `|δ_
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.3–§4.5, §4.7,
-  Lemma 4.7.1, (4.7.2).
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §5.3–§5.5, §5.7,
+  Lemma 5.7.1, (5.51).
 -/
 
 public section
@@ -89,9 +89,9 @@ private theorem D_bound_mixAii {d A Lx Px Bx qx Rx Wx θx : ℝ} (hd : 0 < d) (h
 set_option maxHeartbeats 1000000 in
 -- The proof is the classical `dissipation_lower_boundQ` plus the gradient-free bound.
 /-- **The dissipation of the mixture functional at a fixed time** (bounded measurable `m`;
-(4.7.2) with the gradient-free consequence used by the convergence argument). Let `θ` be a
+(5.51) with the gradient-free consequence used by the convergence argument). Let `θ` be a
 positive strong steady state with diffusion rate `d > 0`, `β = θ/m₊ ∈ [1/2, 1]` on `Ω̄`,
-`m/θ ≤ 1/β` a.e., rates `k` as in §4, and `C ≥ 0`. There is `κ' > 0` such that for all positive
+`m/θ ≤ 1/β` a.e., rates `k` as in §5, and `C ≥ 0`. There is `κ' > 0` such that for all positive
 densities `w ∈ C¹(Ω) ∩ C(Ω̄)` with bounded derivatives and `w ≤ C`, `mixIntegrand` is
 integrable and `κ'(∫_Ω (S − θ)² + ∑_{i ≠ i₀} ∫_Ω wᵢ² |∇θ|²) ≤ ∫_Ω mixIntegrand`. -/
 theorem dissipation_mix_fixed_linf (hE1 : Dockery.InputE1) {p p' : ℝ → ℝ → ℝ}

@@ -17,11 +17,11 @@ public import Dockery.Work.MIX.ThmAii
 `thmA_ii_linf_rel` has exactly the binders of the frozen `Dockery.Linf.thmA_ii_linf`, plus two
 propositions: fact 3 (`LinfCompactness`, shared with Theorems B and C) and the entropy identity of
 the mixture functional a.e. in time (`LinfMixtureEnergyIdentity`). The Harnack inequality is
-`Dockery.Internal.Linf.harnack_linf`; the Bernstein certificate of Lemma 4.6.1 enters through
+`Dockery.Internal.Linf.harnack_linf`; the Bernstein certificate of Lemma 5.6.1 enters through
 `Dockery.Internal.MIX.corrHyp_pCB` and the regularity of `Ψ` through
 `Dockery.Internal.EIN.inputE1_holds`, both unchanged.
 
-Proof (as `Dockery.Proof.thmA_ii_final`, §4.7): with `m₊ = b`, `a ≤ θ ≤ b` on `Ω̄`
+Proof (as `Dockery.Proof.thmA_ii_final`, §5.7): with `m₊ = b`, `a ≤ θ ≤ b` on `Ω̄`
 (`mem_Icc_of_ae_mem_Icc_linf`) and `b ≤ 2a` give `β = θ/m₊ ∈ [1/2, 1]` and `m/θ ≤ 1/β` a.e.; the
 rates `kᵢ = dᵢ/d₁ − 1 ∈ [0, 19.9]` (`d_N ≤ 20.9 d₁`). At every time `t ≥ 1` the dissipation is
 bounded below by `κ(∫_Ω (S − θ)² + ∑_{i ≠ 1} ∫_Ω uᵢ² |∇θ|²)` (`dissipation_mix_fixed_linf`);
@@ -33,7 +33,7 @@ with the entropy identity on windows and `ℋ ≥ 0`, both terms are integrable 
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §1.1 Theorem A(ii), §4.7.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §1.1 Theorem A(ii), §5.7.
 -/
 
 public section

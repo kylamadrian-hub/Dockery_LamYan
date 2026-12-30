@@ -5,7 +5,7 @@ Authors: Adrian Lam
 -/
 module
 
-public import Dockery.Linf.ThmC.Gaps
+public import Dockery.Linf.ThmC.Steps
 public import Dockery.Linf.Facts.Basic
 import Dockery.Linf.Facts.Bound
 import ReactionDiffusionLib.LamLou.Internal.Ch01Huska.Harnack
@@ -32,7 +32,7 @@ windows `Ω × (t − 1, t + 1)` translated to `Ω × (0, 2)`, gives a constant 
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §3.5, proof of Theorem C.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.5, proof of Theorem C.
 * J. Húska, *Harnack inequality and exponential separation for oblique derivative problems on
   Lipschitz domains*, J. Differential Equations 226 (2006), Proposition 3.7, p. 553.
 -/

@@ -5,7 +5,7 @@ Authors: Adrian Lam
 -/
 module
 
-public import Dockery.Linf.ThmAii.Gaps
+public import Dockery.Linf.ThmAii.Steps
 public import Dockery.Linf.Hyp.Green
 import Dockery.Linf.Slice.Identity
 import Dockery.Mixture.Dissipation.DissipationQ
@@ -20,10 +20,10 @@ At a fixed time, let the densities `vⱼ > 0` be continuous on `Ω̄`, different
 derivative `Dvⱼ` continuous on `Ω̄` annihilating the inward normal on `∂Ω`, and in `W^{2,2}(Ω)`
 with second derivatives `D2vⱼ`; let `vtⱼ ∈ L¹(Ω)` with `vtⱼ = dⱼ Δvⱼ + (m − S) vⱼ` a.e. in `Ω`,
 `dⱼ = d₀(1 + kⱼ)`. With `θ` a positive strong steady state (`IsSteadyLinf`) with diffusion rate
-`d₀`, rates `k` as in §4 (`RateDataQ`) and `m₊ > 0`,
+`d₀`, rates `k` as in §5 (`RateDataQ`) and `m₊ > 0`,
 `−∫_Ω ∑ᵢ θGᵢ vtᵢ = ∫_Ω mixIntegrand`, where `θGᵢ = gTil (c₀m₊) m₊ k θ v i`.
 
-This is the computation of `Dockery.Internal.MIX.neg_deriv_entropy_eqQ` (Lemma 4.3.1), with
+This is the computation of `Dockery.Internal.MIX.neg_deriv_entropy_eqQ` (Lemma 5.3.1), with
 Green's formula for `W^{2,2}` functions with continuous gradient
 (`Dockery.Internal.Linf.GreenC1`) against the tests `θGᵢ`, the weak form of (1.2)
 (`Dockery.Internal.Linf.integral_green_linf`) against `ρ − 1`, and the equation used a.e. in `Ω`.
@@ -36,7 +36,7 @@ Green's formula for `W^{2,2}` functions with continuous gradient
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.3, Lemma 4.3.1.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §5.3, Lemma 5.3.1.
 -/
 
 public section

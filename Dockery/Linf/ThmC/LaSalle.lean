@@ -13,12 +13,12 @@ public import Dockery.Convergence.LaSalleAssembly
 /-!
 # The limit argument for strong solutions
 
-Two steps of the proof of Proposition 3.4.1 of the joint paper, in the form needed when the
+Two steps of the proof of Proposition 4.4.1 of the joint paper, in the form needed when the
 solution is only a strong solution.
 
 * `integrableOn_Ioi_of_primitive_le`: an entropy `ℰ`, bounded below, that is on each window
   `[c, T]` the primitive of some `ℰ'_T` with `κ g ≤ −ℰ'_T` a.e. makes `g ≥ 0` integrable on
-  `(c, ∞)` (compare (3.4.2); the classical `Dockery.Proof.integrableOn_Ioi_of_hasDerivAt_le`
+  `(c, ∞)` (compare (4.36); the classical `Dockery.Proof.integrableOn_Ioi_of_hasDerivAt_le`
   uses a pointwise derivative).
 * `exclusionLimit_of_dissipation_linf`: from `∫_c^∞ ∫_Ω (S − θ)² < ∞` and
   `∫_c^∞ ∫_Ω uᵢ |Dθ|² < ∞` (`i ≠ 1`), the precompactness of time translates (continuous
@@ -32,7 +32,7 @@ solution is only a strong solution.
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), Proposition 3.4.1, (3.4.2).
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), Proposition 4.4.1, (4.36).
 -/
 
 public section

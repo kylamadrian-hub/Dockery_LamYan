@@ -18,12 +18,11 @@ The proof of the `_linf` Theorem C (`Dockery.Linf.thmC1d_linf`) follows the clas
 `Dockery.Internal.Linf.thmC1d_linf_rel` proves the theorem from them.
 
 * `LinfCompactness` (fact 3): time translates of a strong solution are precompact in
-  `C([a, b] × Ω̄)`; the limits are continuous and nonnegative. Same statement as the draft
-  `exists_subseq_tendsto_linf` (`Dockery/Linf/Compact/Holder.lean.txt`).
+  `C([a, b] × Ω̄)`; the limits are continuous and nonnegative.
 * `LinfEnergyIdentity`: on every window `[a, b] ⊆ (0, ∞)` the entropy
   `ℰ(t) = ∫_Ω (S − ∑ᵢ fᵢ log Uᵢ)` is the primitive of an integrable `ℰ'`, and for a.e.
   `t ∈ (a, b)`, `−ℰ'(t)` is the integral of the
-  dissipation integrand obtained after the integrations by parts of (3.2.1)
+  dissipation integrand obtained after the integrations by parts of (4.10)
   (`dissipIntegrand`; compare `Dockery.Internal.Wire3.neg_integral_entropyRate_eq_all`).
 * `LinfHarnack`: an interior Harnack inequality with a constant uniform in time,
   `uᵢ(t, x) ≤ C uᵢ(t + 1, y)` for `t ≥ 1`, `x, y` in a compact `K ⊆ Ω`. It replaces the strong
@@ -34,8 +33,8 @@ The proof of the `_linf` Theorem C (`Dockery.Linf.thmC1d_linf`) follows the clas
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §1, (H); §3.2, (3.2.1);
-  §3.5, proof of Theorem C.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §1, (H); §4.2, (4.10);
+  §4.5, proof of Theorem C.
 -/
 
 @[expose] public section
@@ -45,7 +44,7 @@ namespace Dockery.Internal.Linf
 open Set Filter Topology MeasureTheory TauCeti.PDE ReactionDiffusionLib.LamLou
 open scoped Gradient
 
-/-- **The dissipation integrand** of (3.2.1) after the integrations by parts, at a fixed time
+/-- **The dissipation integrand** of (4.10) after the integrations by parts, at a fixed time
 with densities `v`: `(S − θ)² − d₀ D(S/θ − 1)(∇θ) − ∑ᵢ ∑_{j ≤ i} dⱼ D(fᵢwⱼ/Uᵢ)(∇vⱼ)`,
 `S = ∑ₖ vₖ`, `Uᵢ = ∑_{j ≤ i} wⱼvⱼ`. It involves first derivatives of `v` only. -/
 noncomputable def dissipIntegrand {n N : ℕ} (d₀ : ℝ) (d : Fin N → ℝ)

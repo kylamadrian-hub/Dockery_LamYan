@@ -44,7 +44,7 @@ same source satisfies a space-time Hölder bound with a constant chosen before t
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §3.5, proof of Theorem C.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.5, proof of Theorem C.
 -/
 
 public section

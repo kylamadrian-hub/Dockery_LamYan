@@ -11,7 +11,7 @@ public import Dockery.NestedGroups.Entropy.Derivative
 /-!
 # The entropy along a function with weak time derivative
 
-The cumulative entropy of the joint paper, (3.1.11),
+The cumulative entropy of the joint paper, (4.5),
 `ℰ(t) = ∫_Ω (S − ∑ᵢ fᵢ log Uᵢ)`, `Uᵢ = ∑_{j ≤ i} wⱼ uⱼ` (`Dockery.Proof.cumEntropy`), along a
 function `u` with weak time derivatives `utⱼ ∈ L¹(Ω × (a, b))`, jointly continuous on `J × Ω̄`
 (`J ⊇ [a, b]` open) with `δ ≤ uⱼ ≤ C` on `[a, b] × Ω̄` (`δ > 0`), satisfies
@@ -32,7 +32,7 @@ every `t`. No continuity of `∂ₜu` is used.
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §3.1, (3.1.11).
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.1, (4.5).
 -/
 
 public section

@@ -28,7 +28,7 @@ gives `z ≤ 0`.
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §2.1.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §3.1.
 -/
 
 public section

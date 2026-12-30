@@ -21,7 +21,7 @@ to the limit gives `wᵢ = 0`.
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), Proposition 2.1, §4.7.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), Proposition 3.1.1, §5.7.
 -/
 
 public section

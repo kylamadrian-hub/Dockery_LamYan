@@ -40,8 +40,8 @@ The proof applies, for almost every `x`, the chain rule for absolutely continuou
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §3.1 (the time derivative
-  of the entropy, (3.1.11)).
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.1 (the time derivative
+  of the entropy, (4.5)).
 -/
 
 public section

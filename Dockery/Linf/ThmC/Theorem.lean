@@ -14,12 +14,12 @@ public import Dockery.NestedGroups.Reduction.Rescaling
 # Theorem C (one space dimension) for strong solutions, relative to three analytic statements
 
 `thmC1d_linf_rel` has exactly the binders of the frozen `Dockery.Linf.thmC1d_linf`, plus the
-three propositions of `Dockery.Linf.ThmC.Gaps` (fact 3, the entropy identity a.e. in time, a
-Harnack inequality uniform in time) and the computer step of Lemma 3.3.3 with reserve
+three propositions of `Dockery.Linf.ThmC.Steps` (fact 3, the entropy identity a.e. in time, a
+Harnack inequality uniform in time) and the computer step of Lemma 4.3.3 with reserve
 `η = 0.282` (`lemma41p 0.282`, certified by `Dockery.Proof.inputP9_eta282_holds`).
 
-Proof of the paper ("Proof of Theorem C", §3.5): the proof of Theorem B with the density
-estimate replaced by the one-dimensional Lemma 3.5.2. In Lean, as `Dockery.Proof.thmC1d_final`:
+Proof of the paper ("Proof of Theorem C", §4.5): the proof of Theorem B with the density
+estimate replaced by the one-dimensional Lemma 4.5.2. In Lean, as `Dockery.Proof.thmC1d_final`:
 rescaling to `min θ = 20/33` (`thmC1d_linf_rel`), then `thmC_normalized_linf`: the dissipation
 inequality at every time `t ≥ 1` (`dissipation_key_linf`), the entropy identity a.e. in time,
 integrability in time of `∫_Ω (S − θ)²` and `∫_Ω uᵢ |Dθ|²` (`integrableOn_Ioi_of_primitive_le`),
@@ -29,7 +29,7 @@ and the limit argument (`exclusionLimit_of_dissipation_linf`).
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §1.1 Theorem C, §3.5.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §1.1 Theorem C, §4.5.
 -/
 
 public section
@@ -42,7 +42,7 @@ open Dockery.Internal.Port3 Dockery.Proof Dockery.Internal.KEY
 local notation "E₁" => EuclideanSpace ℝ (Fin 1)
 
 /-- **Theorem C for strong solutions, normalized profile** (`20/33 ≤ θ ≤ e^{0.56}·20/33` on
-`Ω̄`), relative to fact 3, the entropy identity, the Harnack inequality and Lemma 3.3.3. -/
+`Ω̄`), relative to fact 3, the entropy identity, the Harnack inequality and Lemma 4.3.3. -/
 theorem thmC_normalized_linf (hcomp : LinfCompactness) (henergy : LinfEnergyIdentity)
     (hharnack : LinfHarnack) (h41 : lemma41p 0.282) {Ω : Set E₁} {a b : ℝ} (hab : a < b)
     (hΩ : Ω = {x | a < x 0 ∧ x 0 < b}) {m : E₁ → ℝ}
@@ -202,7 +202,7 @@ theorem thmC_normalized_linf (hcomp : LinfCompactness) (henergy : LinfEnergyIden
 
 /-- **Theorem C (one space dimension) for strong solutions** (joint paper, §1.1), relative to
 fact 3 (`LinfCompactness`), the entropy identity a.e. in time (`LinfEnergyIdentity`), a Harnack
-inequality uniform in time (`LinfHarnack`) and Lemma 3.3.3 with reserve `η = 0.282`: exactly the
+inequality uniform in time (`LinfHarnack`) and Lemma 4.3.3 with reserve `η = 0.282`: exactly the
 binders of the frozen `Dockery.Linf.thmC1d_linf`. Rescaling by `κ = (33/20) min θ`
 (`isStrongSolution_rescale`, `IsSteadyLinf.rescale`) reduces to `thmC_normalized_linf`. -/
 theorem thmC1d_linf_rel (hcomp : LinfCompactness) (henergy : LinfEnergyIdentity)

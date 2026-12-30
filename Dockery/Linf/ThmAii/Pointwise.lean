@@ -15,7 +15,7 @@ public import Dockery.Mixture.VarianceCorrection.Lemma451Integrated
 
 The convergence argument for strong solutions needs a dissipated quantity without derivatives of
 the densities, since the limits of time translates are only continuous. The pointwise quantity
-of (4.7.2), `θ²qLow + θ²R² + dθ|W|²`, controls `M(0)² |∇θ|²`
+of (5.51), `θ²qLow + θ²R² + dθ|W|²`, controls `M(0)² |∇θ|²`
 (`tiltMean_smul_sq_le_qLow`): with `B = δ_g M(0) + M(0)h`, `h = ∇θ/θ`, `qLow` controls
 `|B + (L/f)W|²` and `∫₀^∞ |δ_g M(s)|² ds`, and the latter controls `|δ_g M(0)|²`
 (`varVec_zero_sq_le_integral`). Since `M(0) ≥ κ uᵢ/S` for `i ≠ i₀`, it controls
@@ -30,7 +30,7 @@ of (4.7.2), `θ²qLow + θ²R² + dθ|W|²`, controls `M(0)² |∇θ|²`
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.7, Lemma 4.7.1, (4.7.2).
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §5.7, Lemma 5.7.1, (5.51).
 -/
 
 public section
@@ -44,7 +44,7 @@ section Algebra
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Bounds on `φ''` and on the coefficient `L/f` of (4.7.2). -/
+/-- Bounds on `φ''` and on the coefficient `L/f` of (5.51). -/
 private theorem phi_bounds_mixAii {β M c₀ q : ℝ} (hβ₀ : 1 / 2 ≤ β) (hβ₁ : β ≤ 1)
     (hM0 : 0 ≤ M) (hMq : M ≤ q) (hc₀ : 0 < c₀) :
     1 ≤ (1 + q) ^ 2 * phi2 β M ∧
@@ -114,7 +114,7 @@ private theorem norm_smul_sq_le_mixAii {f2 lam Λ q a b : ℝ} (hf2 : 0 < f2)
 
 end Algebra
 
-/-- **`M(0)² |h|²` is controlled by the dissipated quantity** `qLow` of (4.7.2) and `|W|²`,
+/-- **`M(0)² |h|²` is controlled by the dissipated quantity** `qLow` of (5.51) and `|W|²`,
 uniformly for `β ∈ [1/2, 1]` and positive densities `v`. -/
 theorem tiltMean_smul_sq_le_qLow {N : ℕ} {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {k : Fin N → ℝ} {κ : ℝ} {i₀ : Fin N}

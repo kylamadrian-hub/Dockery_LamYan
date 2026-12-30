@@ -20,7 +20,7 @@ positive times (fact 2), the cumulative entropy satisfies
 `ℰ(t) = ℰ(a) + ∫_a^t ∫_Ω entropyRate w f (u r) (ut(·, r))` on `[a, b]`.
 
 The last statement replaces, for the a.e.-in-time route, the use of `HasDerivAt ℰ` at every
-time in the integrability step of the convergence argument (joint paper (3.4.1)–(3.4.2)): an
+time in the integrability step of the convergence argument (joint paper (4.35)–(4.36)): an
 entropy given by a primitive, bounded below, whose rate is a.e. at most `−g` with `g ≥ 0`
 continuous, makes `g` integrable on `(c, ∞)`.
 
@@ -36,8 +36,8 @@ continuous, makes `g` integrable on `(c, ∞)`.
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §1 (H), §3.1 (3.1.11),
-  Proposition 3.4.1.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §1 (H), §4.1 (4.5),
+  Proposition 4.4.1.
 -/
 
 public section
@@ -193,7 +193,7 @@ theorem exists_cumEntropy_eq_add_integral {Ω : Set (EuclideanSpace ℝ (Fin n))
 /-! ### Integrability in time from the integrated entropy inequality -/
 
 /-- **Integrability in time from an integrated dissipation inequality** (the a.e. form of joint
-paper (3.4.2)). If `ℰ(T) = ℰ(c) + ∫_c^T D` for `T ≥ c` with `D` interval integrable, `ℰ ≥ B` on
+paper (4.36)). If `ℰ(T) = ℰ(c) + ∫_c^T D` for `T ≥ c` with `D` interval integrable, `ℰ ≥ B` on
 `[c, ∞)`, and `0 ≤ g ≤ −D` a.e. on `(c, ∞)` with `g` continuous on `[c, ∞)`, then `g` is
 integrable on `(c, ∞)`. -/
 theorem integrableOn_Ioi_of_eq_add_integral_le {ℰ D g : ℝ → ℝ} {c B : ℝ}

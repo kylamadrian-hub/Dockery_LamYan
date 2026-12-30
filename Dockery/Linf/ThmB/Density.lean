@@ -9,7 +9,7 @@ public import Dockery.DensityEstimate.Integrated
 public import Dockery.Linf.ThmC.Dissipation
 
 /-!
-# The density estimate (Lemma 3.6.1, Corollary 3.6.2) for bounded measurable `m`
+# The density estimate (Lemma 4.6.1, Corollary 4.6.2) for bounded measurable `m`
 
 The integrated density estimate of the joint paper for a steady state `θ` of (H5) with bounded
 measurable `m`, for every positive `S ∈ C¹(Ω̄)`. It concerns a fixed time: the only analytic
@@ -24,15 +24,15 @@ hypothesis `m ≤ Mθ` required a.e. in `Ω`.
 
 ## Main statements
 
-* `lemma361_integrated_linf`: Lemma 3.6.1 integrated over `Ω` (continuous reserve `η`).
-* `cor362_integrated_linf`: Corollary 3.6.2 integrated over `Ω` (constant reserve `η`).
+* `lemma361_integrated_linf`: Lemma 4.6.1 integrated over `Ω` (continuous reserve `η`).
+* `cor362_integrated_linf`: Corollary 4.6.2 integrated over `Ω` (constant reserve `η`).
 
 ## References
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §3.6 (Lemma 3.6.1,
-  Corollary 3.6.2).
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.6 (Lemma 4.6.1,
+  Corollary 4.6.2).
 -/
 
 public section
@@ -45,7 +45,7 @@ open Dockery.Internal.KEY Dockery.Internal.L361
 
 variable {n : ℕ}
 
-/-- **Lemma 3.6.1 for bounded measurable `m`**, integrated over `Ω`: for a positive solution
+/-- **Lemma 4.6.1 for bounded measurable `m`**, integrated over `Ω`: for a positive solution
 `θ` of (H5) on a bounded open `Ω` where Green's formula with `C¹` tests holds (`GreenC1`), a
 continuous reserve `η ≥ η♭ > 0` on `[0, Θ]`, `κ ≥ 𝒢(ω(x))(m(x)/θ(x) − 1)⁺` for a.e. `x ∈ Ω`,
 `ε > 0`, and every positive `S ∈ C¹(Ω̄)`:
@@ -264,7 +264,7 @@ theorem lemma361_integrated_linf {Ω : Set (EuclideanSpace ℝ (Fin n))} (hG : G
     _ = ∫ x in Ω, tgt x := by
         rw [integral_add hInt green.1, green.2, add_zero]
 
-/-- **Corollary 3.6.2 for bounded measurable `m`**, integrated over `Ω`: for constant `η > 0`
+/-- **Corollary 4.6.2 for bounded measurable `m`**, integrated over `Ω`: for constant `η > 0`
 and `(M − 1)Θ < 4η`, with `m ≤ Mθ` a.e. in `Ω` and `θ(x) ≤ e^Θ θ(y)` on `Ω̄` (as in the frozen
 `Dockery.Linf.thmB_linf`), and every positive `S ∈ C¹(Ω̄)`:
 `c₁ ∫_Ω ((S − θ)² + dθ|W|²) ≤ ∫_Ω ((S − θ)² + d(ηθ|W|² − (S − θ)h·W))`,

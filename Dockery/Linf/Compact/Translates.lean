@@ -5,7 +5,7 @@ Authors: Adrian Lam
 -/
 module
 
-public import Dockery.Linf.ThmC.Gaps
+public import Dockery.Linf.ThmC.Steps
 public import ReactionDiffusionLib.ParabolicEmbedding.Defs.ParabolicDist
 import Dockery.Linf.Compact.Holder
 import Dockery.Linf.Facts.Bound
@@ -32,7 +32,7 @@ Proof: the uniform Hölder modulus on unit windows (`exists_holder_window_linf`)
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §3.5, proof of Theorem C.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.5, proof of Theorem C.
 -/
 
 public section

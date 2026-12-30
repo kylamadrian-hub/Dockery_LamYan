@@ -26,7 +26,7 @@ statements modelled on Húska's Lemma 3.2 apply directly:
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §2.1.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §3.1.
 * J. Húska, *Harnack inequality and exponential separation for oblique derivative problems on
   Lipschitz domains*, J. Differential Equations 226 (2006), Lemma 3.2, p. 548.
 -/

@@ -17,7 +17,7 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 import TauCeti.Analysis.Sobolev.WeakDeriv.MeasurePreserving
 
 /-!
-# The slope bound in one space dimension for bounded measurable `m` (Lemma 3.5.1)
+# The slope bound in one space dimension for bounded measurable `m` (Lemma 4.5.1)
 
 "Let `d > 0` and `m ∈ L^∞(Ω)` with `m ≥ 0`, and let `θ > 0` solve `dθ'' + θ(m − θ) = 0` in `Ω`,
 `θ' = 0` at both endpoints. Then at every `x ∈ Ω`, `d θ'(x)² ≤ (2/3)(θ(x)³ − θ♭³)`."
@@ -39,7 +39,7 @@ functions); the integrand is `−m θ θ'` a.e. The monotone piece ending at `x`
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §3.5, Lemma 3.5.1.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.5, Lemma 4.5.1.
 -/
 
 public section
@@ -193,7 +193,7 @@ theorem exists_first_zero (hpc : ContinuousOn p (Icc a b)) (hpb : p b = 0) {x : 
   have := csInf_le hZb hzZ
   linarith [hy.2, hz.2]
 
-/-- **Lemma 3.5.1 on an interval of `ℝ`.** Let `f, p` be continuous on `[a, b]` with `f' = p`
+/-- **Lemma 4.5.1 on an interval of `ℝ`.** Let `f, p` be continuous on `[a, b]` with `f' = p`
 in `(a, b)`, `p(t) − p(s) = ∫_s^t q` with `q` integrable, `d q = f (f − m)` and `m ≥ 0` a.e.,
 `f > 0` in `(a, b)`, `p(a) = p(b) = 0`, and `0 ≤ c ≤ f` on `[a, b]`. Then
 `d p(x)² ≤ (2/3)(f(x)³ − c³)` for `x ∈ (a, b)`. -/
@@ -301,7 +301,7 @@ theorem norm_eq_abs_apply_single (D : E₁ →L[ℝ] ℝ) : ‖D‖ = |D (Euclid
     have h1 : ‖(EuclideanSpace.single 0 (1 : ℝ) : E₁)‖ = 1 := by simp
     rwa [Real.norm_eq_abs, h1, mul_one] at h
 
-/-- **Lemma 3.5.1** (joint paper, §3.5) for bounded measurable `m`: let `θ > 0` satisfy (H5)
+/-- **Lemma 4.5.1** (joint paper, §4.5) for bounded measurable `m`: let `θ > 0` satisfy (H5)
 on the interval `Ω = (a, b) ⊆ ℝ¹`, with `m ≥ 0` a.e. and `0 ≤ c ≤ θ` on `Ω̄`. Then
 `d ‖Dθ(x)‖² ≤ (2/3)(θ(x)³ − c³)` for `x ∈ Ω`. Same conclusion as the classical
 `Dockery.Internal.ThmC.slope_bound_one`. -/

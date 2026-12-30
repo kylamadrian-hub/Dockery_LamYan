@@ -5,7 +5,7 @@ Authors: Adrian Lam
 -/
 module
 
-public import Dockery.Linf.ThmAii.Gaps
+public import Dockery.Linf.ThmAii.Steps
 public import Dockery.Linf.Energy.Entropy
 public import Dockery.Mixture.Dissipation.PartsQ
 import Dockery.Mixture.Entropy.InputE1
@@ -14,7 +14,7 @@ import Dockery.Mixture.Entropy.InputE1
 # The density of the mixture functional as a function of the values
 
 For a point value `θₓ > 0` of the steady state, the density of the mixture functional `ℋ`
-(4.2.2) at values `y ∈ (0, ∞)ᴺ` of the densities is
+(5.9) at values `y ∈ (0, ∞)ᴺ` of the densities is
 `Φ(θₓ, y) = c₀m₊θₓ(ρ − 1 − log ρ) + θₓ² Ψ(θₓ/m₊, y/θₓ)`, `ρ = ∑ⱼ yⱼ/θₓ` (`mixDens`). By Input E1
 it has the derivative `z ↦ ∑ᵢ gᵢ(θₓ, y) zᵢ` (`mixDens'`), with the coefficients
 `gᵢ = c₀m₊(1 − 1/ρ) + θₓΨᵢ(θₓ/m₊, y/θₓ)` (`mixCoef`; at `y = v(x)`, `θₓ = θ(x)`, this is
@@ -37,7 +37,7 @@ These are the inputs of the chain rule `Dockery.Internal.Linf.integral_comp_eq_a
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.2, (4.2.2).
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §5.2, (5.9).
 -/
 
 public section

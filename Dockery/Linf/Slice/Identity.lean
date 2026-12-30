@@ -5,7 +5,7 @@ Authors: Adrian Lam
 -/
 module
 
-public import Dockery.Linf.ThmC.Gaps
+public import Dockery.Linf.ThmC.Steps
 public import Dockery.Linf.Hyp.Green
 import Dockery.Linf.Hyp.SteadyState
 import Dockery.NestedGroups.Dissipation.IdentityIBP
@@ -22,7 +22,7 @@ and coefficients `fᵢ` (`C¹` in `Ω`, continuous on `Ω̄`, bounded derivative
 `−∫_Ω entropyRate = ∫_Ω dissipIntegrand`.
 
 This is the classical computation of `Dockery.Internal.N1.neg_integral_entropyRate_eq_all` (joint
-paper (3.2.1)), with Green's formula for `W^{2,2}` functions with continuous gradient
+paper (4.10)), with Green's formula for `W^{2,2}` functions with continuous gradient
 (`Dockery.Internal.Linf.GreenC1`) in place of the classical one, the weak form of (1.2)
 (`Dockery.Internal.Linf.integral_green_linf`), and the equation used a.e. in `Ω`.
 
@@ -34,7 +34,7 @@ paper (3.2.1)), with Green's formula for `W^{2,2}` functions with continuous gra
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §3.2, (3.2.1).
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.2, (4.10).
 -/
 
 public section

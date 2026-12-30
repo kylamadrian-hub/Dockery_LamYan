@@ -17,11 +17,11 @@ public import Dockery.NestedGroups.Composition.ConcreteEta
 
 `Dockery.Proof.Linf.thmC1d_linf_final` has exactly the type of the frozen
 `Dockery.Linf.thmC1d_linf`. It applies `Dockery.Internal.Linf.thmC1d_linf_rel` to the three
-analytic statements of `Dockery.Linf.ThmC.Gaps`, all proved:
+analytic statements of `Dockery.Linf.ThmC.Steps`, all proved:
 * `Dockery.Internal.Linf.linfCompactness_holds` (fact 3, compactness of time translates);
 * `Dockery.Internal.Linf.linfEnergyIdentity` (the entropy identity a.e. in time);
 * `Dockery.Internal.Linf.harnack_linf` (a Harnack inequality with a constant uniform in time).
-Lemma 3.3.3 with reserve `η = 0.282` is the certified `Dockery.Proof.inputP9_eta282_holds`.
+Lemma 4.3.3 with reserve `η = 0.282` is the certified `Dockery.Proof.inputP9_eta282_holds`.
 -/
 
 public section

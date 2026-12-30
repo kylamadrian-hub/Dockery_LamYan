@@ -12,7 +12,7 @@ public import Dockery.Linf.ThmB.Density
 
 At every time `t > 0` a strong solution is `C¹` in space up to the boundary, so the pointwise
 dissipation inequality (reserve `η = 0.282`, `Dockery.Internal.Port3.pointwise_dissipationp`) and
-the density estimate (Corollary 3.6.2, `cor362_integrated_linf`) hold at every time. As in
+the density estimate (Corollary 4.6.2, `cor362_integrated_linf`) hold at every time. As in
 `Dockery.Internal.Linf.dissipation_key_linf` (Theorem C), the right-hand side is the integral of
 the dissipation integrand; the identity with `−ℰ'(t)` is the a.e.-in-time statement
 `Dockery.Internal.Linf.LinfEnergyIdentity`.
@@ -28,8 +28,8 @@ the dissipation integrand; the identity with `−ℰ'(t)` is the a.e.-in-time st
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §3.2 (Proposition 3.4.1),
-  §3.6 (Corollary 3.6.2 and the proof of Theorem B).
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.2, §4.4 (Proposition 4.4.1),
+  §4.6 (Corollary 4.6.2 and the proof of Theorem B).
 -/
 
 public section
@@ -55,7 +55,7 @@ open Dockery.Internal.Port3 Dockery.Internal.ALG1 Dockery.Internal.ALG2 Dockery.
   Dockery.Internal.N1
 
 /-- **The dissipation inequality of Theorem B for strong solutions** (as in the proof of
-Proposition 3.4.1, with Corollary 3.6.2 as density estimate and the reserve `η = 0.282`;
+Proposition 4.4.1, with Corollary 4.6.2 as density estimate and the reserve `η = 0.282`;
 smooth bounded connected `Ω`, any `n`, `m` of any sign, `m ≤ Mθ` a.e., `θ(x) ≤ e^Θ θ(y)`,
 `(M − 1)Θ < 1.128`, normalized `θ`). There is `κ > 0` such that for every `t ≥ 1`,
 `κ (∫_Ω (S − θ)² + ∑_{i ≠ 1} ∫_Ω uᵢ |Dθ|²) ≤ ∫_Ω dissipIntegrand`, the integrand being
@@ -100,7 +100,7 @@ theorem dissipation_key_B_linf (h41 : lemma41p 0.282) {n : ℕ} (hn : 0 < n)
   obtain ⟨-, -, -, -, hθ1, -⟩ := hθ.data hΩo
   have hω : ∀ x ∈ closure Ω, 0 ≤ omegaOf θ x ∧ omegaOf θ x ≤ 14 / 25 := fun x hx ↦
     omegaOf_mem (hnorm x hx)
-  -- Corollary 3.6.2 at `η = 0.282`
+  -- Corollary 4.6.2 at `η = 0.282`
   have hMΘ : (Mr - 1) * Θ < 4 * 0.282 := by linarith
   set c₁ := Dockery.Internal.L361.cor362Const 0.282 ((Mr - 1) * Θ) with hc₁def
   have hc₁ : 0 < c₁ := Dockery.Internal.L361.cor362Const_pos (by norm_num) hMΘ
@@ -180,7 +180,7 @@ theorem dissipation_key_B_linf (h41 : lemma41p 0.282) {n : ℕ} (hn : 0 < n)
     integrableOn_dissipIntegrand hΩo hΩb d₀ d hθc hθpos hθd bDθ hvc hvpos hvd bDv hwc
       (fun j x _ ↦ weightW_pos _ _ _ _ _) hwd hDw hfc hfd hDf
   refine ⟨hYi, ?_⟩
-  -- Corollary 3.6.2 for `S = ∑ uⱼ(t)`
+  -- Corollary 4.6.2 for `S = ∑ uⱼ(t)`
   set S : EuclideanSpace ℝ (Fin n) → ℝ := fun y ↦ ∑ k, v k y with hSdef
   have hSc : ContinuousOn S (closure Ω) := continuousOn_finsetSum _ fun k _ ↦ hvc k
   have hSpos : ∀ x ∈ closure Ω, 0 < S x := fun x hx ↦

@@ -14,7 +14,7 @@ import ReactionDiffusionLib.LamLou.Internal.Ch01KS.KSUnit
 # Time rescaling of the strong solution class
 
 Divide `m`, all densities and all diffusion rates by the same constant `κ > 0` and multiply time
-by `κ` (joint §3.1.1): `ũᵢ(t, x) = κ⁻¹ uᵢ(κ⁻¹ t, x)`, `m̃ = κ⁻¹ m`, `d̃ᵢ = κ⁻¹ dᵢ`. If `u` is a
+by `κ` (joint §4.1): `ũᵢ(t, x) = κ⁻¹ uᵢ(κ⁻¹ t, x)`, `m̃ = κ⁻¹ m`, `d̃ᵢ = κ⁻¹ dᵢ`. If `u` is a
 strong solution of (1.1) (`Dockery.Linf.IsStrongSolution`) with data `(m, d, u₀)`, then `ũ` is a
 strong solution with data `(m̃, d̃, κ⁻¹ u₀)`.
 
@@ -42,7 +42,7 @@ derivatives are transported by
 
 * A. Yan and K.-Y. Lam,
   *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
-  manuscript, revision of 29 December 2026 (bounded measurable `m`), §3.1.1.
+  manuscript, revision of 29 December 2026 (bounded measurable `m`), §4.1.
 -/
 
 public section
