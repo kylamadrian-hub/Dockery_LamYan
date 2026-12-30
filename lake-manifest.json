@@ -31,10 +31,10 @@
    "type": "git",
    "subDir": null,
    "scope": "",
-   "rev": "73c889ce15b3a5a99dba5e15d78455c3e6b59dfb",
+   "rev": "3556c45702a22a1a8bdd43d51f2e69039d8f586d",
    "name": "ReactionDiffusionLib",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "73c889ce15b3a5a99dba5e15d78455c3e6b59dfb",
+   "inputRev": "3556c45702a22a1a8bdd43d51f2e69039d8f586d",
    "inherited": false,
    "configFile": "lakefile.toml"
   },

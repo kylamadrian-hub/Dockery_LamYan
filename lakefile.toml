@@ -27,7 +27,7 @@ rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
 [[require]]
 name = "ReactionDiffusionLib"
 git = "https://github.com/kylamadrian-hub/ReactionDiffusionLib.git"
-rev = "73c889ce15b3a5a99dba5e15d78455c3e6b59dfb"
+rev = "3556c45702a22a1a8bdd43d51f2e69039d8f586d"
 
 # The 18 frozen definitions and cited-input propositions (one declaration per file).
 [[lean_lib]]
