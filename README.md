@@ -125,12 +125,14 @@ flowchart BT
   frozen propositions `Dockery.InputA2` (existence) and `Dockery.InputP9` (the interval
   inequality at `η = 0.141`) are not used by the four theorems and are not proved in Lean; some
   auxiliary library lemmas take them as hypotheses.
-- **Bounded measurable `m` (in progress).** The frozen statements `Dockery.Linf.thmA_i_linf`,
+- **Bounded measurable `m`.** The frozen statements `Dockery.Linf.thmA_i_linf`,
   `thmA_ii_linf`, `thmB_linf` and `thmC1d_linf` (frozen 2026-12-29, `frozen/Dockery/Frozen/Linf`)
   state Theorems A(i), A(ii), B and C for `m ∈ L^∞` and strong solutions
   (`Dockery.Linf.IsStrongSolution`, `W^{2,1}_q` for some `q > n + 2`), on smooth domains (an
-  interval for Theorem C). They use the Lam–Lou layer of ReactionDiffusionLib. They are **not yet
-  proved**: their bodies are `sorry`.
+  interval for Theorem C). They are proved and sealed (2026-12-30); the proofs are in
+  `Dockery/Linf`. Besides the sealed results of ReactionDiffusionLib, the proofs use some of its
+  internal (proved, not frozen) lemmas: the Harnack inequality and positivity results of Húska,
+  the weak maximum principle for strong solutions, and the Hölder estimate for the source problem.
 
 Numbers in this README refer to the arXiv version. The Lean sources cite the version of
 21 December 2026; see [Numbering](#numbering).

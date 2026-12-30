@@ -10,6 +10,7 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import ReactionDiffusionLib.LamLou.Ch01.IsObliqueStrongSolution
 public import Dockery.Frozen.Defs.ExclusionLimit
 public import Dockery.Frozen.Linf.Defs.IsStrongSolution
+import Dockery.Linf.ThmC.Final
 
 /-!
 # Frozen declaration `Dockery.Linf.thmC1d_linf`
@@ -17,7 +18,7 @@ public import Dockery.Frozen.Linf.Defs.IsStrongSolution
 Theorem C (one space dimension) of the joint paper (A. Yan and K.-Y. Lam),
 for bounded measurable `m` and strong solutions.
 Frozen 2026-12-29, after approval by K.-Y. Lam and an independent statement audit. Do not edit;
-a defect needs an author ruling and a versioned successor. Body `sorry` (not yet proved).
+a defect needs an author ruling and a versioned successor.
 
 ## References
 
@@ -59,6 +60,7 @@ theorem thmC1d_linf {Ω : Set (EuclideanSpace ℝ (Fin 1))} {a b : ℝ} (hab : a
     (hm_nonneg : ∀ᵐ x ∂(volume.restrict Ω), 0 ≤ m x)
     (hC : ∀ x ∈ closure Ω, ∀ y ∈ closure Ω, θ x ≤ Real.exp 0.56 * θ y) :
     ExclusionLimit Ω ⟨0, by omega⟩ u θ := by
-  sorry
+  exact Dockery.Proof.Linf.thmC1d_linf_final hab hΩ hm_meas hm_bdd hm_nc hN hd_pos hd_mono
+    hu₀_cont hu₀_nonneg hu₀_ne hu hθ hθ_pos hm_nonneg hC
 
 end Dockery.Linf

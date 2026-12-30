@@ -11,6 +11,7 @@ public import PaperLib.Analysis.NonlinearParabolicRegularity.SmoothDomain
 public import ReactionDiffusionLib.LamLou.Ch01.IsObliqueStrongSolution
 public import Dockery.Frozen.Defs.ExclusionLimit
 public import Dockery.Frozen.Linf.Defs.IsStrongSolution
+import Dockery.Linf.ThmB.Final
 
 /-!
 # Frozen declaration `Dockery.Linf.thmA_i_linf`
@@ -18,7 +19,7 @@ public import Dockery.Frozen.Linf.Defs.IsStrongSolution
 Theorem A(i) of the joint paper (A. Yan and K.-Y. Lam),
 for bounded measurable `m` and strong solutions.
 Frozen 2026-12-29, after approval by K.-Y. Lam and an independent statement audit. Do not edit;
-a defect needs an author ruling and a versioned successor. Body `sorry` (not yet proved).
+a defect needs an author ruling and a versioned successor.
 
 ## References
 
@@ -59,6 +60,7 @@ theorem thmA_i_linf {n : ℕ} (hn : 0 < n) {Ω : Set (EuclideanSpace ℝ (Fin n)
     {a b : ℝ} (ha : 0 < a) (hm_ab : ∀ᵐ x ∂(volume.restrict Ω), a ≤ m x ∧ m x ≤ b)
     (hCm : 4 * b ≤ 7 * a) :
     ExclusionLimit Ω ⟨0, by omega⟩ u θ := by
-  sorry
+  exact Dockery.Proof.Linf.thmA_i_linf_final hn hΩ hm_meas hm_bdd hm_nc hN hd_pos hd_mono
+    hu₀_cont hu₀_nonneg hu₀_ne hu hθ hθ_pos ha hm_ab hCm
 
 end Dockery.Linf

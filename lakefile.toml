@@ -46,7 +46,7 @@ globs = ["Dockery.Frozen.Theorems.+"]
 leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
 
 # The frozen `_linf` definition and theorem statements for bounded measurable `m` and strong
-# solutions (namespace `Dockery.Linf`), frozen 2026-12-29; bodies `sorry` until proved.
+# solutions (namespace `Dockery.Linf`), frozen 2026-12-29, sealed 2026-12-30.
 [[lean_lib]]
 name = "DockeryFrozenLinf"
 srcDir = "frozen"

@@ -32,8 +32,8 @@ jobs:
         run: lake build Seal Audit 2>&1 | tee audit.log
       - name: Axioms are standard
         run: |
-          test "$(grep -c "depends on axioms" audit.log)" -eq 8
-          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" audit.log)" -eq 8
+          test "$(grep -c "depends on axioms" audit.log)" -eq 16
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" audit.log)" -eq 16
       - name: Palomar entry (static check)
         run: python3 scripts/check_palomar_entry.py
       # Palomar's verifier judges the entry with `lake comparator` (Lean's kernel, then the

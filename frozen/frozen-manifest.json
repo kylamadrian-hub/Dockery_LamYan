@@ -341,49 +341,61 @@
    "export": "Dockery.Linf.thmA_i_linf",
    "path": "Dockery/Frozen/Linf/Theorems/thmA_i_linf.lean",
    "kind": "theorem",
-   "state": "DRAFT_SORRY",
-   "decl_sha256": "be70d50077ba06a7c41d4b20305b9dd8869613e84cc8b069e46de9e3264b5602",
-   "file_sha256": "981971ad4b05000c890d1f15b013050ce8ba87866b437a6f8eb885f1000588f1",
+   "state": "SEALED",
+   "decl_sha256": "72d2cd70fde36287109ac761a9e48c5b2aad78fcf6c6a2aee3d37269fd1120f7",
+   "file_sha256": "8b981fa3c75d50b6861b02654a6c9a204cf8a6b6db71a2f222fcd6b46c174927",
    "frozen": "2026-12-29",
    "source": "joint paper (A. Yan and K.-Y. Lam), revision of 29 December 2026 (bounded measurable m, strong solutions)",
    "approval": "exact declaration approved by K.-Y. Lam on 2026-12-29 after an independent statement audit",
-   "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed"
+   "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed",
+   "decl_sha256_unsealed": "be70d50077ba06a7c41d4b20305b9dd8869613e84cc8b069e46de9e3264b5602",
+   "file_sha256_unsealed": "981971ad4b05000c890d1f15b013050ce8ba87866b437a6f8eb885f1000588f1",
+   "sealed": "2026-12-30, approved by K.-Y. Lam after independent seal audits (SEAL_AUDIT_ABC, SEAL_AUDIT_AII), independent kernels (nanoda, con-ron) and a per-module leanchecker replay; body: by exact Dockery.Proof.Linf.thmA_i_linf_final …"
   },
   {
    "export": "Dockery.Linf.thmA_ii_linf",
    "path": "Dockery/Frozen/Linf/Theorems/thmA_ii_linf.lean",
    "kind": "theorem",
-   "state": "DRAFT_SORRY",
-   "decl_sha256": "8cad57ccb762090d275a80deeee2bf351e3efd370e6805540d2426cc7daa7677",
-   "file_sha256": "00b4784f2d04260e29737f12ba2cb5e9e523cfb4d20bac563ac75f5df0c672f1",
+   "state": "SEALED",
+   "decl_sha256": "12561ac44f220396055a679da512180c91995bd5d9a7d78f98f2a25dbc7b9775",
+   "file_sha256": "9d962941d46786dcd5656a55ff58b667840327e341dca20994dc42572e27be1f",
    "frozen": "2026-12-29",
    "source": "joint paper (A. Yan and K.-Y. Lam), revision of 29 December 2026 (bounded measurable m, strong solutions)",
    "approval": "exact declaration approved by K.-Y. Lam on 2026-12-29 after an independent statement audit",
-   "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed"
+   "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed",
+   "decl_sha256_unsealed": "8cad57ccb762090d275a80deeee2bf351e3efd370e6805540d2426cc7daa7677",
+   "file_sha256_unsealed": "00b4784f2d04260e29737f12ba2cb5e9e523cfb4d20bac563ac75f5df0c672f1",
+   "sealed": "2026-12-30, approved by K.-Y. Lam after independent seal audits (SEAL_AUDIT_ABC, SEAL_AUDIT_AII), independent kernels (nanoda, con-ron) and a per-module leanchecker replay; body: by exact Dockery.Proof.Linf.thmA_ii_linf_final …"
   },
   {
    "export": "Dockery.Linf.thmB_linf",
    "path": "Dockery/Frozen/Linf/Theorems/thmB_linf.lean",
    "kind": "theorem",
-   "state": "DRAFT_SORRY",
-   "decl_sha256": "d395fdd43a5180f25da80ba23527cd660308faff77613653a373fb974e3a4483",
-   "file_sha256": "52f4dc32c8c3686691cf349f90e003cc81eb490f0938a6cae4fbcb656f640f86",
+   "state": "SEALED",
+   "decl_sha256": "666642bd94680236b3532fc1de78fa215719e93d682acd7ee9a49389e3452616",
+   "file_sha256": "3dbe9d9c4948b4112bb77a9cc70687758a8e985e47898675b4c25c02944bbffd",
    "frozen": "2026-12-29",
    "source": "joint paper (A. Yan and K.-Y. Lam), revision of 29 December 2026 (bounded measurable m, strong solutions)",
    "approval": "exact declaration approved by K.-Y. Lam on 2026-12-29 after an independent statement audit",
-   "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed"
+   "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed",
+   "decl_sha256_unsealed": "d395fdd43a5180f25da80ba23527cd660308faff77613653a373fb974e3a4483",
+   "file_sha256_unsealed": "52f4dc32c8c3686691cf349f90e003cc81eb490f0938a6cae4fbcb656f640f86",
+   "sealed": "2026-12-30, approved by K.-Y. Lam after independent seal audits (SEAL_AUDIT_ABC, SEAL_AUDIT_AII), independent kernels (nanoda, con-ron) and a per-module leanchecker replay; body: by exact Dockery.Proof.Linf.thmB_linf_final …"
   },
   {
    "export": "Dockery.Linf.thmC1d_linf",
    "path": "Dockery/Frozen/Linf/Theorems/thmC1d_linf.lean",
    "kind": "theorem",
-   "state": "DRAFT_SORRY",
-   "decl_sha256": "92723ba0568b3ff67a940bf7cd6ef95d70c08a9e0af9ffa45b4c915976f20eee",
-   "file_sha256": "c9d901f899a4399a38afcc46880d4fb3d89313fb48017b4913000033cbc3f388",
+   "state": "SEALED",
+   "decl_sha256": "9ea8b3aaba00a6305539bf9c753f0b8e9817b24d2d331b2b5b2128b552932c35",
+   "file_sha256": "08b3ab0e5e1897a9b8fd972ab2a1d8fd352f781099264376b26d20636024b184",
    "frozen": "2026-12-29",
    "source": "joint paper (A. Yan and K.-Y. Lam), revision of 29 December 2026 (bounded measurable m, strong solutions)",
    "approval": "exact declaration approved by K.-Y. Lam on 2026-12-29 after an independent statement audit",
-   "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed"
+   "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed",
+   "decl_sha256_unsealed": "92723ba0568b3ff67a940bf7cd6ef95d70c08a9e0af9ffa45b4c915976f20eee",
+   "file_sha256_unsealed": "c9d901f899a4399a38afcc46880d4fb3d89313fb48017b4913000033cbc3f388",
+   "sealed": "2026-12-30, approved by K.-Y. Lam after independent seal audits (SEAL_AUDIT_ABC, SEAL_AUDIT_AII), independent kernels (nanoda, con-ron) and a per-module leanchecker replay; body: by exact Dockery.Proof.Linf.thmC1d_linf_final …"
   }
  ]
 }
