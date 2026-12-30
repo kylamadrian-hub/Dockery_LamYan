@@ -19,8 +19,8 @@ the dissipation integrand; the identity with `−ℰ'(t)` is the a.e.-in-time st
 
 ## Main statements
 
-* `contDiffOn_one_of_hasFDerivAt`: a function with a continuous derivative on an open set is
-  `C¹` there.
+* `contDiffOn_one_of_hasFDerivAt_of_isOpen`: a function with a continuous derivative on an open
+  set is `C¹` there.
 * `dissipation_key_B_linf`: `κ (∫_Ω (S − θ)² + ∑_{i ≠ 1} ∫_Ω uᵢ |Dθ|²) ≤ ∫_Ω dissipIntegrand`
   for every `t ≥ 1`, for the normalized profile `20/33 ≤ θ ≤ e^{0.56}·20/33`, under (1.3).
 
@@ -41,7 +41,7 @@ open scoped NNReal RealInnerProductSpace Gradient
 open Dockery.Internal.KEY
 
 /-- A function with a continuous derivative on an open set is `C¹` there. -/
-theorem contDiffOn_one_of_hasFDerivAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem contDiffOn_one_of_hasFDerivAt_of_isOpen {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {s : Set E} (hs : IsOpen s) {f : E → ℝ} {f' : E → E →L[ℝ] ℝ}
     (hf : ∀ x ∈ s, HasFDerivAt f (f' x) x) (hc : ContinuousOn f' s) : ContDiffOn ℝ 1 f s := by
   have h := (contDiffOn_succ_iff_fderiv_of_isOpen (𝕜 := ℝ) (n := 0) (f := f) hs).2
@@ -187,7 +187,7 @@ theorem dissipation_key_B_linf (h41 : lemma41p 0.282) {n : ℕ} (hn : 0 < n)
     Finset.sum_pos (fun k _ ↦ hvpos k x hx) Finset.univ_nonempty
   have hSD : ∀ x ∈ Ω, HasFDerivAt S (∑ k, Du k (x, t)) x := fun x hx ↦
     HasFDerivAt.fun_sum fun k _ ↦ hvD k x hx
-  have hS1 : ContDiffOn ℝ 1 S Ω := contDiffOn_one_of_hasFDerivAt hΩo hSD
+  have hS1 : ContDiffOn ℝ 1 S Ω := contDiffOn_one_of_hasFDerivAt_of_isOpen hΩo hSD
     ((continuousOn_finsetSum _ fun k _ ↦ hDvc k).mono subset_closure)
   have bDS : BCOn Ω (fderiv ℝ S) :=
     (BCOn.finset_sum Finset.univ fun k _ ↦ bDv k).congr fun x hx ↦
