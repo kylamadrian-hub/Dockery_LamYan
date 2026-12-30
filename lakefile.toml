@@ -58,7 +58,7 @@ leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter
 name = "Dockery"
 globs = ["Dockery.WellPosedness.+", "Dockery.NestedGroups.+", "Dockery.DensityEstimate.+",
   "Dockery.Mixture.+", "Dockery.Convergence.+", "Dockery.Certificates.+", "Dockery.Final.+",
-  "Dockery.ThmC.+", "Dockery.Work.+"]
+  "Dockery.ThmC.+", "Dockery.Work.+", "Dockery.Linf.+"]
 leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
 
 # Seal check: the type of each proved theorem is definitionally the frozen statement. Imports the
