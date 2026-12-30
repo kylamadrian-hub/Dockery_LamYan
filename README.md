@@ -7,9 +7,11 @@ A Lean 4 formalization of the main results of
 > An Yan and King-Yeung Lam, *Selection for slow dispersal in multispecies competition: A computer-assisted proof*,
 > preprint, version submitted to arXiv on 25 December 2026.
 
-The formalization was carried out against the manuscript version of 21 December 2026. Theorems A,
-B and C read the same in both versions; [Numbering](#numbering) translates the section, statement
-and equation numbers cited in the Lean sources.
+The formalization was carried out against the manuscript version of 21 December 2026, and for
+bounded measurable `m` (`Dockery/Linf`) against the revision of 29 December 2026. Theorems A, B
+and C for Hölder continuous `m` read the same in the version of 21 December and the arXiv version;
+[Numbering](#numbering) translates the section, statement and equation numbers cited in the Lean
+sources.
 
 **Read the paper:** [arXiv:2612.35788](https://arxiv.org/abs/2612.35788) ·
 [HTML version with interactive figures](https://www.asc.ohio-state.edu/lam.184/paper/dockery-slow-dispersal.html) ·
@@ -123,16 +125,24 @@ flowchart BT
 - **Classical solutions.** The theorems apply to every classical solution `u` of the system;
   the global existence of such solutions is classical and is not part of their statements. The
   frozen propositions `Dockery.InputA2` (existence) and `Dockery.InputP9` (the interval
-  inequality at `η = 0.141`) are not used by the four theorems and are not proved in Lean; some
+  inequality at `η = 0.141`) are not used by the theorems and are not proved in Lean; some
   auxiliary library lemmas take them as hypotheses.
 - **Bounded measurable `m`.** The frozen statements `Dockery.Linf.thmA_i_linf`,
-  `thmA_ii_linf`, `thmB_linf` and `thmC1d_linf` (frozen 2026-12-29, `frozen/Dockery/Frozen/Linf`)
-  state Theorems A(i), A(ii), B and C for `m ∈ L^∞` and strong solutions
-  (`Dockery.Linf.IsStrongSolution`, `W^{2,1}_q` for some `q > n + 2`), on smooth domains (an
-  interval for Theorem C). They are proved and sealed (2026-12-30); the proofs are in
-  `Dockery/Linf`. Besides the sealed results of ReactionDiffusionLib, the proofs use some of its
-  internal (proved, not frozen) lemmas: the Harnack inequality and positivity results of Húska,
-  the weak maximum principle for strong solutions, and the Hölder estimate for the source problem.
+  `thmA_ii_linf`, `thmB_linf` and `thmC1d_linf` (frozen 2026-12-29,
+  `frozen/Dockery/Frozen/Linf`) state Theorems A(i), A(ii), B and C for `m ∈ L^∞` and strong
+  solutions (`Dockery.Linf.IsStrongSolution`, `W^{2,1}_q` for some `q > n + 2`), on smooth
+  domains (an interval for Theorem C). They follow a revision of the manuscript of
+  29 December 2026 and are more general than the arXiv version, which assumes `m` Hölder
+  continuous. They are proved and sealed (2026-12-30); the proofs are in `Dockery/Linf`. These
+  proofs use lemmas of ReactionDiffusionLib that are proved in Lean but are not among its
+  frozen, statement-audited results: Húska's Harnack inequality and Lemma 3.2 (nonnegativity and
+  positivity), the weak maximum principle and the evolution setting of Lam–Lou, Chapter 2, the
+  Hölder estimate for the source problem of Lam–Lou, Chapter 3, and auxiliary lemmas on Sobolev
+  functions, smooth domains and integration by parts.
+- **Coverage of the arXiv version.** Together, the eight sealed theorems cover all of
+  Theorems A, B and C of the arXiv version: the four for Hölder continuous `m` state them as in
+  the arXiv version, and the four for bounded measurable `m` extend them to `m ∈ L^∞` and strong
+  solutions (on smooth domains).
 
 Numbers in this README refer to the arXiv version. The Lean sources cite the version of
 21 December 2026; see [Numbering](#numbering).
@@ -140,7 +150,9 @@ Numbers in this README refer to the arXiv version. The Lean sources cite the ver
 ## Numbering
 
 The Lean sources, including the docstrings of the hash-checked frozen files (which are not
-edited), cite the manuscript version of 21 December 2026. The version submitted to arXiv on
+edited), cite the manuscript version of 21 December 2026. The modules under `Dockery/Linf` and
+`frozen/Dockery/Frozen/Linf` cite the printed numbers of the revision of 29 December 2026, which
+has the section structure of the arXiv version. The version submitted to arXiv on
 25 December 2026 inserts a section on the biological interpretation as Section 2, so Sections 2–5
 became Sections 3–6, and it merges Appendices A and C (the differentiation of the two functionals)
 into Sections 4.2 and 5.3. The tables translate the numbers cited in the Lean sources. Citations
@@ -235,14 +247,18 @@ reduction to two variance endpoints, and the choice of the correction.
 What a reader has to check is the statements, not the proofs:
 
 - `frozen/Dockery/Frozen/Defs/` (10 definitions), `frozen/Dockery/Frozen/Inputs/` (8
-  propositions, each either proved here or unused by the theorems) and
-  `frozen/Dockery/Frozen/Theorems/` (4 theorems), one declaration per file, approved by
+  propositions, each either proved here or unused by the theorems),
+  `frozen/Dockery/Frozen/Theorems/` (4 theorems) and `frozen/Dockery/Frozen/Linf/` (1
+  definition, 4 theorems for bounded measurable `m`), one declaration per file, approved by
   K.-Y. Lam after an independent statement audit. Docstrings quote the manuscript (version of 21 December 2026) where it
   states the object; objects auxiliary to the formal proof are described without citation.
   `frozen/frozen-manifest.json` records the SHA-256 of every file;
   `python3 scripts/check_frozen.py` checks them.
 - The definitions they use from the dependency ReactionDiffusionLib (pinned in `lakefile.toml`):
-  `IsC2AlphaDomain` (from the PaperLib modules it includes) and `IsObliqueClassicalSolution`.
+  `IsC2AlphaDomain`, `IsSmoothConnectedDomain` and `inwardUnitNormal` (from the PaperLib modules
+  it includes), `IsObliqueClassicalSolution`, and, for bounded measurable `m`,
+  `IsObliqueStrongSolution`, `IsParabolicStrongSolution`,
+  `IsParabolicClassicalBoundarySubsolution` and `IsParabolicClassicalBoundarySupersolution`.
 
 Everything under `Dockery/` (namespaces `Dockery.Proof`, `Dockery.Internal.*`) is proof code
 checked by Lean. Its namespaces are working names of the development; its module paths are
@@ -279,18 +295,19 @@ Lean `v4.36.0` (see `lean-toolchain`), Mathlib `v4.36.0` (`fc4f59e5`), Tau Ceti 
 
 ```sh
 lake exe cache get          # Mathlib build cache
-lake build                  # libraries DockeryFrozen and Dockery (+ ReactionDiffusionLib)
+lake build                  # DockeryFrozen, DockeryFrozenLinf, Dockery (+ ReactionDiffusionLib)
 lake build Seal Audit       # type check against the frozen statements; axiom audit
 python3 scripts/check_frozen.py
 ```
 
-`lake build Audit` prints `[propext, Classical.choice, Quot.sound]` for each of the four sealed
-frozen theorems and the four proved theorems they are sealed with.
+`lake build Audit` prints `[propext, Classical.choice, Quot.sound]` for each of the eight sealed
+frozen theorems and the eight proved theorems they are sealed with.
 
 ## Layout
 
 - `frozen/` — frozen statements and manifest (library `DockeryFrozen`; the theorems are the
-  non-default library `DockeryFrozenTheorems`).
+  non-default library `DockeryFrozenTheorems`; the statements for bounded measurable `m`, sealed,
+  are the default library `DockeryFrozenLinf`).
 - `Dockery/` — proofs (library `Dockery`), by topic:
   - `WellPosedness/` — the scalar steady state (`SteadyState/`), solutions of the system:
     bounds, positivity, regularity (`Solutions/`), compactness of time translates
@@ -304,6 +321,10 @@ frozen theorems and the four proved theorems they are sealed with.
   - `Convergence/` — LaSalle, limit and exclusion arguments;
   - `Certificates/` — the kernel-checked computer steps: `Interval/` (Lemma 4.3.3) and
     `Bernstein/` (Lemma 5.6.1);
+  - `Linf/` — bounded measurable `m` and strong solutions: bounds and positivity (`Facts/`),
+    compactness of time translates (`Compact/`), entropy identities a.e. in time (`Energy/`,
+    `Slice/`), the interior Harnack inequality (`Harnack/`), and the end points
+    `ThmB/Final.lean` (Theorems A(i) and B), `ThmAii/Final.lean` and `ThmC/Final.lean`;
   - the end points `Final/Providers.lean` (Theorem A(i)), `ThmC/Theorem.lean` (Theorem C),
     `Work/MIX/ThmAii.lean` (Theorem A(ii)) and `Work/THMB/Final.lean` (Theorem B), imported by
     the sealed frozen theorems and kept at their paths.

@@ -62,7 +62,7 @@ globs = ["Dockery.WellPosedness.+", "Dockery.NestedGroups.+", "Dockery.DensityEs
 leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
 
 # Seal check: the type of each proved theorem is definitionally the frozen statement. Imports the
-# four sealed frozen theorem files; not a default target.
+# eight sealed frozen theorem files; not a default target.
 [[lean_lib]]
 name = "Seal"
 globs = ["Seal.+"]

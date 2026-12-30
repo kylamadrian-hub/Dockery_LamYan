@@ -14,6 +14,10 @@ import ReactionDiffusionLib.LamLou.Internal.GenMaxPrinciple.SmoothBall
 /-!
 # Basic tools for strong solutions with bounded measurable `m`
 
+Facts 1–3 below and in the other `Dockery/Linf` modules are: (1) nonnegativity and a uniform
+bound, (2) strict positivity up to the boundary at positive times, (3) precompactness of time
+translates (`LinfCompactness`).
+
 Elementary facts used to apply the Lam–Lou layer of ReactionDiffusionLib (Húska's Lemma 3.2 and
 the weak maximum principle) to the strong solutions of `Dockery.Linf.IsStrongSolution`:
 

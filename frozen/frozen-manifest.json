@@ -350,7 +350,7 @@
    "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed",
    "decl_sha256_unsealed": "be70d50077ba06a7c41d4b20305b9dd8869613e84cc8b069e46de9e3264b5602",
    "file_sha256_unsealed": "981971ad4b05000c890d1f15b013050ce8ba87866b437a6f8eb885f1000588f1",
-   "sealed": "2026-12-30, approved by K.-Y. Lam after independent seal audits (SEAL_AUDIT_ABC, SEAL_AUDIT_AII), independent kernels (nanoda, con-ron) and a per-module leanchecker replay; body: by exact Dockery.Proof.Linf.thmA_i_linf_final …"
+   "sealed": "2026-12-30, approved by K.-Y. Lam after two independent seal audits, independent kernels (nanoda, con-ron) and a per-module leanchecker replay; body: by exact Dockery.Proof.Linf.thmA_i_linf_final …"
   },
   {
    "export": "Dockery.Linf.thmA_ii_linf",
@@ -365,7 +365,7 @@
    "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed",
    "decl_sha256_unsealed": "8cad57ccb762090d275a80deeee2bf351e3efd370e6805540d2426cc7daa7677",
    "file_sha256_unsealed": "00b4784f2d04260e29737f12ba2cb5e9e523cfb4d20bac563ac75f5df0c672f1",
-   "sealed": "2026-12-30, approved by K.-Y. Lam after independent seal audits (SEAL_AUDIT_ABC, SEAL_AUDIT_AII), independent kernels (nanoda, con-ron) and a per-module leanchecker replay; body: by exact Dockery.Proof.Linf.thmA_ii_linf_final …"
+   "sealed": "2026-12-30, approved by K.-Y. Lam after two independent seal audits, independent kernels (nanoda, con-ron) and a per-module leanchecker replay; body: by exact Dockery.Proof.Linf.thmA_ii_linf_final …"
   },
   {
    "export": "Dockery.Linf.thmB_linf",
@@ -380,7 +380,7 @@
    "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed",
    "decl_sha256_unsealed": "d395fdd43a5180f25da80ba23527cd660308faff77613653a373fb974e3a4483",
    "file_sha256_unsealed": "52f4dc32c8c3686691cf349f90e003cc81eb490f0938a6cae4fbcb656f640f86",
-   "sealed": "2026-12-30, approved by K.-Y. Lam after independent seal audits (SEAL_AUDIT_ABC, SEAL_AUDIT_AII), independent kernels (nanoda, con-ron) and a per-module leanchecker replay; body: by exact Dockery.Proof.Linf.thmB_linf_final …"
+   "sealed": "2026-12-30, approved by K.-Y. Lam after two independent seal audits, independent kernels (nanoda, con-ron) and a per-module leanchecker replay; body: by exact Dockery.Proof.Linf.thmB_linf_final …"
   },
   {
    "export": "Dockery.Linf.thmC1d_linf",
@@ -395,7 +395,7 @@
    "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed",
    "decl_sha256_unsealed": "92723ba0568b3ff67a940bf7cd6ef95d70c08a9e0af9ffa45b4c915976f20eee",
    "file_sha256_unsealed": "c9d901f899a4399a38afcc46880d4fb3d89313fb48017b4913000033cbc3f388",
-   "sealed": "2026-12-30, approved by K.-Y. Lam after independent seal audits (SEAL_AUDIT_ABC, SEAL_AUDIT_AII), independent kernels (nanoda, con-ron) and a per-module leanchecker replay; body: by exact Dockery.Proof.Linf.thmC1d_linf_final …"
+   "sealed": "2026-12-30, approved by K.-Y. Lam after two independent seal audits, independent kernels (nanoda, con-ron) and a per-module leanchecker replay; body: by exact Dockery.Proof.Linf.thmC1d_linf_final …"
   }
  ]
 }

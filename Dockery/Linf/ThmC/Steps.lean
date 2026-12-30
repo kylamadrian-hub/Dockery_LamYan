@@ -26,7 +26,7 @@ The proof of the `_linf` Theorem C (`Dockery.Linf.thmC1d_linf`) follows the clas
   (`dissipIntegrand`; compare `Dockery.Internal.Wire3.neg_integral_entropyRate_eq_all`).
 * `LinfHarnack`: an interior Harnack inequality with a constant uniform in time,
   `uᵢ(t, x) ≤ C uᵢ(t + 1, y)` for `t ≥ 1`, `x, y` in a compact `K ⊆ Ω`. It replaces the strong
-  maximum principle for the entire limit solution (input SMP of the classical proof): the limits
+  maximum principle for the entire limit solution (used in the classical proof): the limits
   of time translates given by `LinfCompactness` are only continuous.
 
 ## References
