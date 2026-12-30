@@ -93,7 +93,7 @@ theorem thmC_normalized_linf (hcomp : LinfCompactness) (henergy : LinfEnergyIden
   have hfsum : ∀ x ∈ Ω, ∑ i, f i x = θ x := fun x _ ↦
     Dockery.Internal.KEY.sum_coefF hN0 d₀ d θ x
   -- the entropy identity a.e. in time, and the dissipation inequality at every time `t ≥ 1`
-  obtain ⟨ℰ', hprim, hae⟩ := henergy one_pos hΩs hm_meas hm_bdd hd_pos hu₀_cont hu₀_nonneg
+  have hwin := henergy one_pos hΩs hm_meas hm_bdd hd_pos hu₀_cont hu₀_nonneg
     hu₀_ne hu hd₀ hθ hθpos hw1 hwc hw_pos hDw hf1 hfc hDf hfsum
   obtain ⟨κ, hκ, hkey⟩ := dissipation_key_linf h41 hab hΩ hm_meas hm_bdd hN hd_pos hd_mono
     hu₀_cont hu₀_nonneg hu₀_ne hu hθ hθpos hm0 hnorm
@@ -164,30 +164,34 @@ theorem thmC_normalized_linf (hcomp : LinfCompactness) (henergy : LinfEnergyIden
   have hgP_nonneg : ∀ i, ∀ t ∈ Ici (1 : ℝ), 0 ≤ gP i t := fun i t ht ↦
     setIntegral_nonneg hΩo.measurableSet fun x hx ↦
       mul_nonneg (hnn i t (zero_le_one.trans ht) x (subset_closure hx)) (sq_nonneg _)
-  -- the dissipation inequality a.e. on `(1, ∞)`
-  have hdiss : ∀ᵐ t ∂(volume.restrict (Ioi 1)),
-      κ * (gS t + ∑ i ∈ Finset.univ.erase i₀, gP i t) ≤ -ℰ' t := by
-    have h0 : ∀ᵐ t ∂(volume.restrict (Ioi 1)),
-        -ℰ' t = ∫ x in Ω, dissipIntegrand d₀ d θ w f (fun j ↦ u j t) x :=
-      ae_mono (Measure.restrict_mono (Ioi_subset_Ioi zero_le_one) le_rfl) hae
-    filter_upwards [h0, ae_restrict_mem measurableSet_Ioi] with t ht ht1
+  -- on each window `[1, T]`: the entropy identity and the dissipation inequality, a.e.
+  have hwinT : ∀ T, 1 < T → ∃ ℰ' : ℝ → ℝ, IntervalIntegrable ℰ' volume 1 T ∧
+      cumEntropy Ω w f u T = cumEntropy Ω w f u 1 + (∫ t in (1 : ℝ)..T, ℰ' t) ∧
+      ∀ᵐ t ∂(volume.restrict (Ioo 1 T)),
+        κ * (gS t + ∑ i ∈ Finset.univ.erase i₀, gP i t) ≤ -ℰ' t := by
+    intro T hT
+    obtain ⟨ℰ', hi, he, hae⟩ := hwin 1 T one_pos hT
+    refine ⟨ℰ', hi, he T ⟨hT.le, le_rfl⟩, ?_⟩
+    filter_upwards [hae, ae_restrict_mem measurableSet_Ioo] with t ht ht1
     rw [ht]
-    exact (hkey t (le_of_lt ht1)).2
-  have hprim1 : ∀ T, 1 ≤ T → IntervalIntegrable ℰ' volume 1 T ∧
-      cumEntropy Ω w f u T - cumEntropy Ω w f u 1 = ∫ t in (1 : ℝ)..T, ℰ' t :=
-    fun T hT ↦ hprim 1 T one_pos hT
-  have hS : IntegrableOn gS (Ioi 1) :=
-    integrableOn_Ioi_of_primitive_le hκ hprim1 hlow hgS_cont hgS_nonneg <| by
-      filter_upwards [hdiss, ae_restrict_mem measurableSet_Ioi] with t ht ht1
-      have := Finset.sum_nonneg fun i (_ : i ∈ Finset.univ.erase i₀) ↦
-        hgP_nonneg i t (mem_Ici.2 (le_of_lt ht1))
-      nlinarith
-  have hP : ∀ i : Fin N, i ≠ i₀ → IntegrableOn (gP i) (Ioi 1) := fun i hi ↦
-    integrableOn_Ioi_of_primitive_le hκ hprim1 hlow (hgP_cont i) (hgP_nonneg i) <| by
-      filter_upwards [hdiss, ae_restrict_mem measurableSet_Ioi] with t ht ht1
-      have hmem : i ∈ Finset.univ.erase i₀ := Finset.mem_erase.2 ⟨hi, Finset.mem_univ _⟩
-      have := Finset.single_le_sum (fun j _ ↦ hgP_nonneg j t (mem_Ici.2 (le_of_lt ht1))) hmem
-      nlinarith [hgS_nonneg t (mem_Ici.2 (le_of_lt ht1))]
+    exact (hkey t (le_of_lt ht1.1)).2
+  have hS : IntegrableOn gS (Ioi 1) := by
+    refine integrableOn_Ioi_of_primitive_le hκ (fun T hT ↦ ?_) hlow hgS_cont hgS_nonneg
+    obtain ⟨ℰ', hi, he, hle⟩ := hwinT T hT
+    refine ⟨ℰ', hi, he, ?_⟩
+    filter_upwards [hle, ae_restrict_mem measurableSet_Ioo] with t ht ht1
+    have := Finset.sum_nonneg fun i (_ : i ∈ Finset.univ.erase i₀) ↦
+      hgP_nonneg i t (mem_Ici.2 (le_of_lt ht1.1))
+    nlinarith
+  have hP : ∀ i : Fin N, i ≠ i₀ → IntegrableOn (gP i) (Ioi 1) := fun i hi ↦ by
+    refine integrableOn_Ioi_of_primitive_le hκ (fun T hT ↦ ?_) hlow (hgP_cont i)
+      (hgP_nonneg i)
+    obtain ⟨ℰ', hi', he, hle⟩ := hwinT T hT
+    refine ⟨ℰ', hi', he, ?_⟩
+    filter_upwards [hle, ae_restrict_mem measurableSet_Ioo] with t ht ht1
+    have hmem : i ∈ Finset.univ.erase i₀ := Finset.mem_erase.2 ⟨hi, Finset.mem_univ _⟩
+    have := Finset.single_le_sum (fun j _ ↦ hgP_nonneg j t (mem_Ici.2 (le_of_lt ht1.1))) hmem
+    nlinarith [hgS_nonneg t (mem_Ici.2 (le_of_lt ht1.1))]
   -- the limit argument
   obtain ⟨x₀, hx₀, hDx₀⟩ := exists_fderiv_ne_zero_linf hΩo hΩs.isConnected.isPreconnected hθ
     hθpos hm_nc

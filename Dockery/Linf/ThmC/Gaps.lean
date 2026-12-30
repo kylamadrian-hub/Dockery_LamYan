@@ -20,8 +20,9 @@ The proof of the `_linf` Theorem C (`Dockery.Linf.thmC1d_linf`) follows the clas
 * `LinfCompactness` (fact 3): time translates of a strong solution are precompact in
   `C([a, b] × Ω̄)`; the limits are continuous and nonnegative. Same statement as the draft
   `exists_subseq_tendsto_linf` (`Dockery/Linf/Compact/Holder.lean.txt`).
-* `LinfEnergyIdentity`: the entropy `ℰ(t) = ∫_Ω (S − ∑ᵢ fᵢ log Uᵢ)` is the primitive of a locally
-  integrable `ℰ'` on `(0, ∞)`, and for a.e. `t > 0`, `−ℰ'(t)` is the integral of the
+* `LinfEnergyIdentity`: on every window `[a, b] ⊆ (0, ∞)` the entropy
+  `ℰ(t) = ∫_Ω (S − ∑ᵢ fᵢ log Uᵢ)` is the primitive of an integrable `ℰ'`, and for a.e.
+  `t ∈ (a, b)`, `−ℰ'(t)` is the integral of the
   dissipation integrand obtained after the integrations by parts of (3.2.1)
   (`dissipIntegrand`; compare `Dockery.Internal.Wire3.neg_integral_entropyRate_eq_all`).
 * `LinfHarnack`: an interior Harnack inequality with a constant uniform in time,
@@ -78,8 +79,9 @@ def LinfCompactness : Prop :=
 with bounded measurable `m` and nonnegative, nonzero continuous initial data, a positive
 solution `θ` of (1.2) with diffusion rate `d₀ > 0` (hypothesis (H5)), weights `wⱼ > 0` and
 coefficients `fᵢ` that are `C¹` in `Ω`, continuous on `Ω̄`, with bounded derivatives, and
-`∑ᵢ fᵢ = θ`: the entropy `ℰ(t) = ∫_Ω (S − ∑ᵢ fᵢ log Uᵢ)` is the primitive on `(0, ∞)` of a locally
-integrable `ℰ'`, and `−ℰ'(t) = ∫_Ω dissipIntegrand` for a.e. `t > 0`. -/
+`∑ᵢ fᵢ = θ`: on every window `[a, b]`, `0 < a < b`, the entropy `ℰ(t) = ∫_Ω (S − ∑ᵢ fᵢ log Uᵢ)`
+is the primitive of an integrable `ℰ'`, and `−ℰ'(t) = ∫_Ω dissipIntegrand` for a.e.
+`t ∈ (a, b)`. -/
 def LinfEnergyIdentity : Prop :=
   ∀ {n N : ℕ}, 0 < n → ∀ {Ω : Set (EuclideanSpace ℝ (Fin n))}, IsSmoothConnectedDomain Ω →
     ∀ {m : EuclideanSpace ℝ (Fin n) → ℝ}, AEStronglyMeasurable m (volume.restrict Ω) →
@@ -95,11 +97,10 @@ def LinfEnergyIdentity : Prop :=
     (∀ j, Dockery.Internal.KEY.BCOn Ω (fderiv ℝ (w j))) → (∀ i, ContDiffOn ℝ 1 (f i) Ω) →
     (∀ i, ContinuousOn (f i) (closure Ω)) → (∀ i, Dockery.Internal.KEY.BCOn Ω (fderiv ℝ (f i))) →
     (∀ x ∈ Ω, ∑ i, f i x = θ x) →
-    ∃ ℰ' : ℝ → ℝ,
-      (∀ t₁ t₂ : ℝ, 0 < t₁ → t₁ ≤ t₂ → IntervalIntegrable ℰ' volume t₁ t₂ ∧
-        Dockery.Proof.cumEntropy Ω w f u t₂ - Dockery.Proof.cumEntropy Ω w f u t₁ =
-          ∫ t in t₁..t₂, ℰ' t) ∧
-      ∀ᵐ t ∂(volume.restrict (Ioi 0)),
+    ∀ a b : ℝ, 0 < a → a < b → ∃ ℰ' : ℝ → ℝ, IntervalIntegrable ℰ' volume a b ∧
+      (∀ t ∈ Icc a b, Dockery.Proof.cumEntropy Ω w f u t =
+        Dockery.Proof.cumEntropy Ω w f u a + ∫ r in a..t, ℰ' r) ∧
+      ∀ᵐ t ∂(volume.restrict (Ioo a b)),
         -ℰ' t = ∫ x in Ω, dissipIntegrand d₀ d θ w f (fun j ↦ u j t) x
 
 /-- **An interior Harnack inequality with a constant uniform in time.** For a strong solution of

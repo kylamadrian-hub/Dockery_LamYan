@@ -16,9 +16,10 @@ public import Dockery.Convergence.LaSalleAssembly
 Two steps of the proof of Proposition 3.4.1 of the joint paper, in the form needed when the
 solution is only a strong solution.
 
-* `integrableOn_Ioi_of_primitive_le`: an entropy `ℰ`, bounded below, that is the primitive of
-  `ℰ'` with `κ g ≤ −ℰ'` for a.e. `t > c` makes `g ≥ 0` integrable on `(c, ∞)` (compare (3.4.2);
-  the classical `Dockery.Proof.integrableOn_Ioi_of_hasDerivAt_le` uses a pointwise derivative).
+* `integrableOn_Ioi_of_primitive_le`: an entropy `ℰ`, bounded below, that is on each window
+  `[c, T]` the primitive of some `ℰ'_T` with `κ g ≤ −ℰ'_T` a.e. makes `g ≥ 0` integrable on
+  `(c, ∞)` (compare (3.4.2); the classical `Dockery.Proof.integrableOn_Ioi_of_hasDerivAt_le`
+  uses a pointwise derivative).
 * `exclusionLimit_of_dissipation_linf`: from `∫_c^∞ ∫_Ω (S − θ)² < ∞` and
   `∫_c^∞ ∫_Ω uᵢ |Dθ|² < ∞` (`i ≠ 1`), the precompactness of time translates (continuous
   limits) and an interior Harnack inequality uniform in time, the convergence (S) holds. As in
@@ -40,25 +41,30 @@ namespace Dockery.Internal.Linf
 
 open Set Filter Topology MeasureTheory
 
-/-- **Integrability in time from an integrated dissipation inequality.** If `ℰ` is the primitive
-of `ℰ'` on `[c, ∞)`, is bounded below there, `κ > 0`, `g` is continuous and nonnegative on
-`[c, ∞)`, and `κ g ≤ −ℰ'` a.e. on `(c, ∞)`, then `g` is integrable on `(c, ∞)`. -/
-theorem integrableOn_Ioi_of_primitive_le {ℰ ℰ' g : ℝ → ℝ} {c B κ : ℝ} (hκ : 0 < κ)
-    (hprim : ∀ T, c ≤ T → IntervalIntegrable ℰ' volume c T ∧ ℰ T - ℰ c = ∫ t in c..T, ℰ' t)
+/-- **Integrability in time from an integrated dissipation inequality on windows.** If, for
+every `T > c`, `ℰ` is on `[c, T]` the primitive of an integrable `ℰ'_T` with `κ g ≤ −ℰ'_T` a.e.
+on `(c, T)` (`κ > 0`), `ℰ` is bounded below on `[c, ∞)`, and `g` is continuous and nonnegative
+on `[c, ∞)`, then `g` is integrable on `(c, ∞)`. -/
+theorem integrableOn_Ioi_of_primitive_le {ℰ g : ℝ → ℝ} {c B κ : ℝ} (hκ : 0 < κ)
+    (hprim : ∀ T, c < T → ∃ ℰ' : ℝ → ℝ, IntervalIntegrable ℰ' volume c T ∧
+      ℰ T = ℰ c + (∫ t in c..T, ℰ' t) ∧ ∀ᵐ t ∂(volume.restrict (Ioo c T)), κ * g t ≤ -ℰ' t)
     (hlow : ∀ t ∈ Ici c, B ≤ ℰ t) (hg_cont : ContinuousOn g (Ici c))
-    (hg_nonneg : ∀ t ∈ Ici c, 0 ≤ g t)
-    (hle : ∀ᵐ t ∂(volume.restrict (Ioi c)), κ * g t ≤ -ℰ' t) : IntegrableOn g (Ioi c) := by
+    (hg_nonneg : ∀ t ∈ Ici c, 0 ≤ g t) : IntegrableOn g (Ioi c) := by
   have hgi : ∀ T, IntegrableOn g (Ioc c T) := fun T ↦
     ((hg_cont.mono Icc_subset_Ici_self).integrableOn_Icc).mono_set Ioc_subset_Icc_self
   have hbound : ∀ T, c ≤ T → ∫ s in c..T, g s ≤ (ℰ c - B) / κ := by
     intro T hcT
-    obtain ⟨hi, he⟩ := hprim T hcT
-    have hle' : ∀ᵐ t ∂(volume.restrict (Ioc c T)), κ * g t ≤ -ℰ' t :=
-      ae_mono (Measure.restrict_mono Ioc_subset_Ioi_self le_rfl) hle
+    rcases hcT.eq_or_lt with h | hcT'
+    · rw [← h, intervalIntegral.integral_same]
+      exact div_nonneg (by linarith [hlow c (mem_Ici.2 le_rfl)]) hκ.le
+    obtain ⟨ℰ', hi, he, hle⟩ := hprim T hcT'
+    have hle' : ∀ᵐ t ∂(volume.restrict (Ioc c T)), κ * g t ≤ -ℰ' t := by
+      rw [← Measure.restrict_congr_set Ioo_ae_eq_Ioc]
+      exact hle
     have h1 : ∫ s in c..T, κ * g s ≤ ∫ s in c..T, -ℰ' s := by
       rw [intervalIntegral.integral_of_le hcT, intervalIntegral.integral_of_le hcT]
       exact setIntegral_mono_ae_restrict ((hgi T).const_mul κ) hi.1.neg hle'
-    rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_neg, ← he] at h1
+    rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_neg] at h1
     rw [le_div_iff₀ hκ, mul_comm]
     linarith [hlow T (mem_Ici.2 hcT)]
   refine integrableOn_Ioi_of_intervalIntegral_norm_bounded ((ℰ c - B) / κ) c (b := id)
