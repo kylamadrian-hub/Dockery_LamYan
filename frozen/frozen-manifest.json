@@ -324,6 +324,66 @@
    "hash_move": "2026-12-20: docstring-only cleanup (internal labels and quotations of an earlier manuscript removed), authorized by the author; code with comments removed unchanged. 2026-12-21: docstring-only update to the manuscript of 21 December 2026 (title, author order, appendix letters), authorized by the author; code with comments removed unchanged.",
    "file_sha256_before_reference_update": "2e5828ed3feba5f9d8c31ade98b2330899d41f339593c3e844d8063642421386",
    "decl_sha256_before_reference_update": "b5b26d2ee38496c3477483fb7175df431d10f090a018e3c6972d2f43759956cc"
+  },
+  {
+   "export": "Dockery.Linf.IsStrongSolution",
+   "path": "Dockery/Frozen/Linf/Defs/IsStrongSolution.lean",
+   "kind": "def",
+   "state": "FROZEN_DEF",
+   "decl_sha256": "75c5066cd72a6be8dcc375d4886ffcd0410b545769db312adc7ca10882f947d0",
+   "file_sha256": "3ac8049685415cc56177538890b6d2a808f7d53b5d5df76d3723af62517feccc",
+   "frozen": "2026-12-29",
+   "source": "joint paper (A. Yan and K.-Y. Lam), revision of 29 December 2026 (bounded measurable m, strong solutions)",
+   "approval": "exact declaration approved by K.-Y. Lam on 2026-12-29 after an independent statement audit",
+   "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed"
+  },
+  {
+   "export": "Dockery.Linf.thmA_i_linf",
+   "path": "Dockery/Frozen/Linf/Theorems/thmA_i_linf.lean",
+   "kind": "theorem",
+   "state": "DRAFT_SORRY",
+   "decl_sha256": "be70d50077ba06a7c41d4b20305b9dd8869613e84cc8b069e46de9e3264b5602",
+   "file_sha256": "981971ad4b05000c890d1f15b013050ce8ba87866b437a6f8eb885f1000588f1",
+   "frozen": "2026-12-29",
+   "source": "joint paper (A. Yan and K.-Y. Lam), revision of 29 December 2026 (bounded measurable m, strong solutions)",
+   "approval": "exact declaration approved by K.-Y. Lam on 2026-12-29 after an independent statement audit",
+   "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed"
+  },
+  {
+   "export": "Dockery.Linf.thmA_ii_linf",
+   "path": "Dockery/Frozen/Linf/Theorems/thmA_ii_linf.lean",
+   "kind": "theorem",
+   "state": "DRAFT_SORRY",
+   "decl_sha256": "8cad57ccb762090d275a80deeee2bf351e3efd370e6805540d2426cc7daa7677",
+   "file_sha256": "00b4784f2d04260e29737f12ba2cb5e9e523cfb4d20bac563ac75f5df0c672f1",
+   "frozen": "2026-12-29",
+   "source": "joint paper (A. Yan and K.-Y. Lam), revision of 29 December 2026 (bounded measurable m, strong solutions)",
+   "approval": "exact declaration approved by K.-Y. Lam on 2026-12-29 after an independent statement audit",
+   "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed"
+  },
+  {
+   "export": "Dockery.Linf.thmB_linf",
+   "path": "Dockery/Frozen/Linf/Theorems/thmB_linf.lean",
+   "kind": "theorem",
+   "state": "DRAFT_SORRY",
+   "decl_sha256": "d395fdd43a5180f25da80ba23527cd660308faff77613653a373fb974e3a4483",
+   "file_sha256": "52f4dc32c8c3686691cf349f90e003cc81eb490f0938a6cae4fbcb656f640f86",
+   "frozen": "2026-12-29",
+   "source": "joint paper (A. Yan and K.-Y. Lam), revision of 29 December 2026 (bounded measurable m, strong solutions)",
+   "approval": "exact declaration approved by K.-Y. Lam on 2026-12-29 after an independent statement audit",
+   "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed"
+  },
+  {
+   "export": "Dockery.Linf.thmC1d_linf",
+   "path": "Dockery/Frozen/Linf/Theorems/thmC1d_linf.lean",
+   "kind": "theorem",
+   "state": "DRAFT_SORRY",
+   "decl_sha256": "92723ba0568b3ff67a940bf7cd6ef95d70c08a9e0af9ffa45b4c915976f20eee",
+   "file_sha256": "c9d901f899a4399a38afcc46880d4fb3d89313fb48017b4913000033cbc3f388",
+   "frozen": "2026-12-29",
+   "source": "joint paper (A. Yan and K.-Y. Lam), revision of 29 December 2026 (bounded measurable m, strong solutions)",
+   "approval": "exact declaration approved by K.-Y. Lam on 2026-12-29 after an independent statement audit",
+   "decl_sha256_method": "SHA-256 of the text from '@[expose] public section' to the end, comments removed, whitespace collapsed"
   }
  ]
 }

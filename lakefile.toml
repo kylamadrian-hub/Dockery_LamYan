@@ -2,7 +2,7 @@ name = "DockeryYan"
 version = "0.1.0"
 keywords = ["math", "reaction-diffusion", "competition-diffusion", "slow dispersal"]
 requiresModuleSystem = true
-defaultTargets = ["DockeryFrozen", "Dockery"]
+defaultTargets = ["DockeryFrozen", "DockeryFrozenLinf", "Dockery"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -27,7 +27,7 @@ rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
 [[require]]
 name = "ReactionDiffusionLib"
 git = "https://github.com/kylamadrian-hub/ReactionDiffusionLib.git"
-rev = "933f36bcd2bf6ae4b60a979360bed74cb44037b9"
+rev = "73c889ce15b3a5a99dba5e15d78455c3e6b59dfb"
 
 # The 18 frozen definitions and cited-input propositions (one declaration per file).
 [[lean_lib]]
@@ -43,6 +43,14 @@ leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter
 name = "DockeryFrozenTheorems"
 srcDir = "frozen"
 globs = ["Dockery.Frozen.Theorems.+"]
+leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
+
+# The frozen `_linf` definition and theorem statements for bounded measurable `m` and strong
+# solutions (namespace `Dockery.Linf`), frozen 2026-12-29; bodies `sorry` until proved.
+[[lean_lib]]
+name = "DockeryFrozenLinf"
+srcDir = "frozen"
+globs = ["Dockery.Frozen.Linf.+"]
 leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
 
 # The proofs (namespaces `Dockery.Proof` and `Dockery.Internal.*`).
